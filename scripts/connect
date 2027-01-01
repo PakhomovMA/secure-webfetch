@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+[ "$#" -ge 1 ] || { echo 'usage: scripts/connect PROJECT [--proxy] [--model PROVIDER/MODEL]' >&2; exit 2; }
+project=$(CDPATH= cd -- "$1" && pwd -P)
+shift
+exec "$root/scripts/run" -m dmz.opencode_settings "$project" "$@"

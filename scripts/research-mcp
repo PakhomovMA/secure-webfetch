@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+case "${1:-}" in ""|--public) ;; *) echo "Use --public for online research. Select the model in ZeroClaw config.toml." >&2; exit 2 ;; esac
+if [ "${1:-}" = --public ]; then
+    DMZ_CONFIG_DIR="$PWD/.runtime/research-public"
+    if [ -f .runtime/proxy-operator/instance.json ]; then
+        DMZ_CONFIG_DIR="$PWD/.runtime/proxy-operator"
+    fi
+    export DMZ_CONFIG_DIR DMZ_RESEARCH_LIVE=1
+fi
+exec scripts/run -m research.mcp

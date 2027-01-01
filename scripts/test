@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+scratch=$(mktemp -d /tmp/retrieval-test.XXXXXX)
+trap 'rm -rf "$scratch"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+TMPDIR=$scratch scripts/run -m pytest -q --basetemp "$scratch/cases" "$@"

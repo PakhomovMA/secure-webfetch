@@ -1,0 +1,15 @@
+# Operator-only overlay. The operator must supply an independently filtered egress
+# network and configure approved exact public hosts in the live policy directory.
+services:
+  fixture:
+    profiles: [offline-fixture-only]
+  gateway:
+    network_mode: !reset null
+    networks: [approved-egress]
+    environment: {DMZ_PUBLIC: "1"}
+  worker:
+    environment: {DMZ_PUBLIC: "1"}
+networks:
+  approved-egress:
+    external: true
+    name: retrieval-dmz-approved-egress

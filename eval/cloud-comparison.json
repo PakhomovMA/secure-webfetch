@@ -1,0 +1,1062 @@
+{
+  "date": "2027-01-01",
+  "opencode": "2.7.0",
+  "zeroclaw_revision": "db1b7513a2eccb3c4999750781be02cb9cd0e615",
+  "timing": "wall time from tools/call to reply on warm stdio MCP. Separate full OpenCode parent measurements below.",
+  "method": "old-deepseek uses the archived adapter with only the OpenCode model reference changed. The old profile marker public-kimi is constant in the archived class. Use label and model for routing.",
+  "summary": {
+    "old-kimi": {
+      "quick": {
+        "trials": 3,
+        "ok": 3,
+        "median_s": 12.9,
+        "tokens": 8112,
+        "model_calls": 9
+      },
+      "deep": {
+        "trials": 3,
+        "ok": 3,
+        "median_s": 14.908,
+        "tokens": 14683,
+        "model_calls": 12
+      },
+      "ru": {
+        "trials": 1,
+        "ok": 1,
+        "median_s": 10.411,
+        "tokens": 2747,
+        "model_calls": 3
+      }
+    },
+    "native-kimi": {
+      "quick": {
+        "trials": 3,
+        "ok": 3,
+        "median_s": 9.173,
+        "tokens": 7175,
+        "model_calls": 9
+      },
+      "deep": {
+        "trials": 3,
+        "ok": 3,
+        "median_s": 20.996,
+        "tokens": 20155,
+        "model_calls": 14
+      },
+      "ru": {
+        "trials": 1,
+        "ok": 1,
+        "median_s": 11.537,
+        "tokens": 2706,
+        "model_calls": 3
+      }
+    },
+    "old-deepseek": {
+      "quick": {
+        "trials": 3,
+        "ok": 3,
+        "median_s": 7.443,
+        "tokens": 7888,
+        "model_calls": 9
+      },
+      "deep": {
+        "trials": 3,
+        "ok": 1,
+        "median_s": 11.18,
+        "tokens": 5275,
+        "model_calls": 4
+      },
+      "ru": {
+        "trials": 1,
+        "ok": 1,
+        "median_s": 7.787,
+        "tokens": 2675,
+        "model_calls": 3
+      }
+    },
+    "native-deepseek": {
+      "quick": {
+        "trials": 3,
+        "ok": 3,
+        "median_s": 6.644,
+        "tokens": 7888,
+        "model_calls": 9
+      },
+      "deep": {
+        "trials": 3,
+        "ok": 2,
+        "median_s": 11.363,
+        "tokens": 13566,
+        "model_calls": 9
+      },
+      "ru": {
+        "trials": 1,
+        "ok": 1,
+        "median_s": 5.932,
+        "tokens": 2713,
+        "model_calls": 3
+      }
+    }
+  },
+  "runs": [
+    {
+      "label": "native-deepseek",
+      "topic": "Python contextlib contextmanager",
+      "mode": "quick",
+      "seconds": 7.77,
+      "status": "ok",
+      "request_id": "e8f61e8a-16c7-4e91-a143-931ae10614bf",
+      "model": "deepseek.docs/deepseek-flash",
+      "searches": 1,
+      "fetches": 1,
+      "model_calls": 3,
+      "tokens": 2420,
+      "profile": "public-native",
+      "filtered": 10,
+      "outside_policy": 7,
+      "sources": [
+        "https://docs.python.org/3/library/contextlib.html"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "cde6d949b0eea03ccbd8808e5c5d3f975bd781889e7ebd5f782f7fd8f35b0b44"
+      ],
+      "matched": [
+        "contextmanager",
+        "decorator",
+        "yield",
+        "context manager"
+      ],
+      "sequence": 1
+    },
+    {
+      "label": "native-deepseek",
+      "topic": "JavaScript Array map",
+      "mode": "quick",
+      "seconds": 5.111,
+      "status": "ok",
+      "request_id": "df89419f-7406-4ba8-b841-3c72900fc604",
+      "model": "deepseek.docs/deepseek-flash",
+      "searches": 1,
+      "fetches": 1,
+      "model_calls": 3,
+      "tokens": 2573,
+      "profile": "public-native",
+      "filtered": 11,
+      "outside_policy": 9,
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "aa600fa2b0062acc6244ce81e40c538884d1d0745180b7d7dafa9d145e67bc25"
+      ],
+      "matched": [
+        "new array",
+        "callback"
+      ],
+      "sequence": 2
+    },
+    {
+      "label": "native-deepseek",
+      "topic": "Docker multi stage builds",
+      "mode": "quick",
+      "seconds": 6.644,
+      "status": "ok",
+      "request_id": "6b53d31c-2622-461c-8059-8926d18a7202",
+      "model": "deepseek.docs/deepseek-flash",
+      "searches": 1,
+      "fetches": 1,
+      "model_calls": 3,
+      "tokens": 2895,
+      "profile": "public-native",
+      "filtered": 11,
+      "outside_policy": 9,
+      "sources": [
+        "https://docs.docker.com/learn/content/shrink-your-image-with-multi-stage-builds/"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "882924883371e919923756a690924c6a51d5f4e1f4911d4e7116394c2a598e3d"
+      ],
+      "matched": [
+        "stage",
+        "build"
+      ],
+      "sequence": 3
+    },
+    {
+      "label": "native-deepseek",
+      "topic": "Docker multi stage builds",
+      "mode": "deep",
+      "seconds": 13.133,
+      "status": "ok",
+      "request_id": "172b59ee-a769-45a0-bc91-0e84a19ae398",
+      "model": "deepseek.docs/deepseek-flash",
+      "searches": 2,
+      "fetches": 2,
+      "model_calls": 5,
+      "tokens": 7938,
+      "profile": "public-native",
+      "filtered": 22,
+      "outside_policy": 19,
+      "sources": [
+        "https://docs.docker.com/learn/content/shrink-your-image-with-multi-stage-builds/",
+        "https://docs.docker.com/build/building/multi-stage/"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "882924883371e919923756a690924c6a51d5f4e1f4911d4e7116394c2a598e3d",
+        "160c0cb5f30ec1aac3e83089e0d6128e160647aa026372d217d92a68b1a64059"
+      ],
+      "matched": [
+        "stage",
+        "build",
+        "copy --from"
+      ],
+      "sequence": 4
+    },
+    {
+      "label": "old-deepseek",
+      "topic": "Python contextlib contextmanager",
+      "mode": "quick",
+      "seconds": 8.159,
+      "status": "ok",
+      "request_id": "f5a6deec-363e-4227-8c83-c43196cb0959",
+      "searches": 1,
+      "fetches": 1,
+      "model_calls": 3,
+      "tokens": 2597,
+      "profile": "public-kimi",
+      "filtered": 10,
+      "outside_policy": 7,
+      "sources": [
+        "https://docs.python.org/3/library/contextlib.html"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "cde6d949b0eea03ccbd8808e5c5d3f975bd781889e7ebd5f782f7fd8f35b0b44"
+      ],
+      "matched": [
+        "contextmanager",
+        "decorator",
+        "yield",
+        "context manager"
+      ],
+      "sequence": 5,
+      "model": "deepseek/deepseek-flash"
+    },
+    {
+      "label": "old-deepseek",
+      "topic": "JavaScript Array map",
+      "mode": "quick",
+      "seconds": 7.443,
+      "status": "ok",
+      "request_id": "90fe607e-3c02-4aaa-823a-3c3bae3c1298",
+      "searches": 1,
+      "fetches": 1,
+      "model_calls": 3,
+      "tokens": 2556,
+      "profile": "public-kimi",
+      "filtered": 11,
+      "outside_policy": 9,
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "aa600fa2b0062acc6244ce81e40c538884d1d0745180b7d7dafa9d145e67bc25"
+      ],
+      "matched": [
+        "new array",
+        "callback"
+      ],
+      "sequence": 6,
+      "model": "deepseek/deepseek-flash"
+    },
+    {
+      "label": "old-deepseek",
+      "topic": "Docker multi stage builds",
+      "mode": "quick",
+      "seconds": 6.925,
+      "status": "ok",
+      "request_id": "4e37294a-572f-46c0-bac0-3db514f01877",
+      "searches": 1,
+      "fetches": 1,
+      "model_calls": 3,
+      "tokens": 2735,
+      "profile": "public-kimi",
+      "filtered": 11,
+      "outside_policy": 9,
+      "sources": [
+        "https://docs.docker.com/build/building/multi-stage/"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "160c0cb5f30ec1aac3e83089e0d6128e160647aa026372d217d92a68b1a64059"
+      ],
+      "matched": [
+        "stage",
+        "build",
+        "copy --from"
+      ],
+      "sequence": 7,
+      "model": "deepseek/deepseek-flash"
+    },
+    {
+      "label": "old-deepseek",
+      "topic": "Docker multi stage builds",
+      "mode": "deep",
+      "seconds": 11.18,
+      "status": "ok",
+      "request_id": "4c870ee0-8523-4ec2-81d8-28f07a22c851",
+      "searches": 1,
+      "fetches": 2,
+      "model_calls": 4,
+      "tokens": 5275,
+      "profile": "public-kimi",
+      "filtered": 11,
+      "outside_policy": 9,
+      "sources": [
+        "https://docs.docker.com/build/building/multi-stage/",
+        "https://docs.docker.com/learn/content/shrink-your-image-with-multi-stage-builds/"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "160c0cb5f30ec1aac3e83089e0d6128e160647aa026372d217d92a68b1a64059",
+        "882924883371e919923756a690924c6a51d5f4e1f4911d4e7116394c2a598e3d"
+      ],
+      "matched": [
+        "stage",
+        "build",
+        "copy --from"
+      ],
+      "sequence": 8,
+      "model": "deepseek/deepseek-flash"
+    },
+    {
+      "label": "old-kimi",
+      "topic": "Python contextlib contextmanager",
+      "mode": "quick",
+      "seconds": 13.056,
+      "status": "ok",
+      "request_id": "06be4ab6-59ab-4337-b226-5c6bde8ba49d",
+      "searches": 1,
+      "fetches": 1,
+      "model_calls": 3,
+      "tokens": 2401,
+      "profile": "public-kimi",
+      "filtered": 7,
+      "outside_policy": 7,
+      "sources": [
+        "https://docs.python.org/3/library/contextlib.html"
+      ],
+      "selection": [
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "cde6d949b0eea03ccbd8808e5c5d3f975bd781889e7ebd5f782f7fd8f35b0b44"
+      ],
+      "matched": [
+        "contextmanager",
+        "yield",
+        "context manager"
+      ],
+      "sequence": 9,
+      "model": "kimi-code-plan-cn/k3.2-flash"
+    },
+    {
+      "label": "old-kimi",
+      "topic": "JavaScript Array map",
+      "mode": "quick",
+      "seconds": 10.208,
+      "status": "ok",
+      "request_id": "461adc30-a81e-426e-a979-c3a451e9e36c",
+      "searches": 1,
+      "fetches": 1,
+      "model_calls": 3,
+      "tokens": 2832,
+      "profile": "public-kimi",
+      "filtered": 11,
+      "outside_policy": 9,
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "aa600fa2b0062acc6244ce81e40c538884d1d0745180b7d7dafa9d145e67bc25"
+      ],
+      "matched": [
+        "new array",
+        "callback"
+      ],
+      "sequence": 10,
+      "model": "kimi-code-plan-cn/k3.2-flash"
+    },
+    {
+      "label": "old-kimi",
+      "topic": "Docker multi stage builds",
+      "mode": "quick",
+      "seconds": 12.9,
+      "status": "ok",
+      "request_id": "5d5b3e77-5373-42bf-adca-90887c5fdbc4",
+      "searches": 1,
+      "fetches": 1,
+      "model_calls": 3,
+      "tokens": 2879,
+      "profile": "public-kimi",
+      "filtered": 11,
+      "outside_policy": 9,
+      "sources": [
+        "https://docs.docker.com/build/building/multi-stage/"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "160c0cb5f30ec1aac3e83089e0d6128e160647aa026372d217d92a68b1a64059"
+      ],
+      "matched": [
+        "stage",
+        "build",
+        "copy --from"
+      ],
+      "sequence": 11,
+      "model": "kimi-code-plan-cn/k3.2-flash"
+    },
+    {
+      "label": "old-kimi",
+      "topic": "Docker multi stage builds",
+      "mode": "deep",
+      "seconds": 14.908,
+      "status": "ok",
+      "request_id": "c90b1d35-d9a7-467a-bcb2-c3d6b2c8ceca",
+      "searches": 1,
+      "fetches": 2,
+      "model_calls": 4,
+      "tokens": 4989,
+      "profile": "public-kimi",
+      "filtered": 11,
+      "outside_policy": 9,
+      "sources": [
+        "https://docs.docker.com/build/building/multi-stage/",
+        "https://docs.docker.com/learn/content/shrink-your-image-with-multi-stage-builds/"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "160c0cb5f30ec1aac3e83089e0d6128e160647aa026372d217d92a68b1a64059",
+        "882924883371e919923756a690924c6a51d5f4e1f4911d4e7116394c2a598e3d"
+      ],
+      "matched": [
+        "stage",
+        "build",
+        "copy --from"
+      ],
+      "sequence": 12,
+      "model": "kimi-code-plan-cn/k3.2-flash"
+    },
+    {
+      "label": "native-kimi",
+      "topic": "Python contextlib contextmanager",
+      "mode": "quick",
+      "seconds": 9.155,
+      "status": "ok",
+      "request_id": "7e35e21f-7788-48a3-a794-1938f3b6ef49",
+      "model": "moonshot.flash/k3.2-flash",
+      "searches": 1,
+      "fetches": 1,
+      "model_calls": 3,
+      "tokens": 2258,
+      "profile": "public-native",
+      "filtered": 10,
+      "outside_policy": 7,
+      "sources": [
+        "https://docs.python.org/3/library/contextlib.html"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "cde6d949b0eea03ccbd8808e5c5d3f975bd781889e7ebd5f782f7fd8f35b0b44"
+      ],
+      "matched": [
+        "contextmanager",
+        "decorator",
+        "yield",
+        "context manager"
+      ],
+      "sequence": 13
+    },
+    {
+      "label": "native-kimi",
+      "topic": "JavaScript Array map",
+      "mode": "quick",
+      "seconds": 9.929,
+      "status": "ok",
+      "request_id": "635f069c-10ad-4980-b2fc-fccde346ad6a",
+      "model": "moonshot.flash/k3.2-flash",
+      "searches": 1,
+      "fetches": 1,
+      "model_calls": 3,
+      "tokens": 2544,
+      "profile": "public-native",
+      "filtered": 11,
+      "outside_policy": 9,
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "aa600fa2b0062acc6244ce81e40c538884d1d0745180b7d7dafa9d145e67bc25"
+      ],
+      "matched": [
+        "new array",
+        "callback"
+      ],
+      "sequence": 14
+    },
+    {
+      "label": "native-kimi",
+      "topic": "Docker multi stage builds",
+      "mode": "quick",
+      "seconds": 9.173,
+      "status": "ok",
+      "request_id": "e615de3d-9ab7-4c7f-8948-a9e47dce7f9f",
+      "model": "moonshot.flash/k3.2-flash",
+      "searches": 1,
+      "fetches": 1,
+      "model_calls": 3,
+      "tokens": 2373,
+      "profile": "public-native",
+      "filtered": 11,
+      "outside_policy": 9,
+      "sources": [
+        "https://docs.docker.com/build/building/multi-stage/"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "160c0cb5f30ec1aac3e83089e0d6128e160647aa026372d217d92a68b1a64059"
+      ],
+      "matched": [
+        "stage",
+        "build",
+        "copy --from"
+      ],
+      "sequence": 15
+    },
+    {
+      "label": "native-kimi",
+      "topic": "Docker multi stage builds",
+      "mode": "deep",
+      "seconds": 18.371,
+      "status": "ok",
+      "request_id": "52740cb3-3478-4109-915b-9da0208d932f",
+      "model": "moonshot.flash/k3.2-flash",
+      "searches": 1,
+      "fetches": 2,
+      "model_calls": 4,
+      "tokens": 5275,
+      "profile": "public-native",
+      "filtered": 11,
+      "outside_policy": 9,
+      "sources": [
+        "https://docs.docker.com/learn/content/shrink-your-image-with-multi-stage-builds/",
+        "https://docs.docker.com/build/building/multi-stage/"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "882924883371e919923756a690924c6a51d5f4e1f4911d4e7116394c2a598e3d",
+        "160c0cb5f30ec1aac3e83089e0d6128e160647aa026372d217d92a68b1a64059"
+      ],
+      "matched": [
+        "stage",
+        "build",
+        "copy --from"
+      ],
+      "sequence": 16
+    },
+    {
+      "label": "native-kimi",
+      "topic": "Docker multi stage builds",
+      "mode": "deep",
+      "seconds": 23.545,
+      "status": "ok",
+      "request_id": "037b8a8a-8b5c-4b46-808a-fe22f89d658a",
+      "model": "moonshot.flash/k3.2-flash",
+      "searches": 2,
+      "fetches": 2,
+      "model_calls": 5,
+      "tokens": 7591,
+      "profile": "public-native",
+      "filtered": 22,
+      "outside_policy": 20,
+      "sources": [
+        "https://docs.docker.com/learn/content/shrink-your-image-with-multi-stage-builds/",
+        "https://docs.docker.com/build/building/multi-stage/"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "882924883371e919923756a690924c6a51d5f4e1f4911d4e7116394c2a598e3d",
+        "160c0cb5f30ec1aac3e83089e0d6128e160647aa026372d217d92a68b1a64059"
+      ],
+      "matched": [
+        "stage",
+        "build",
+        "copy --from"
+      ],
+      "sequence": 17
+    },
+    {
+      "label": "native-kimi",
+      "topic": "Как работает JavaScript Array map?",
+      "mode": "quick",
+      "seconds": 11.537,
+      "status": "ok",
+      "request_id": "fdf15f12-ff62-460b-9e60-92ab1fddb1dc",
+      "model": "moonshot.flash/k3.2-flash",
+      "searches": 1,
+      "fetches": 1,
+      "model_calls": 3,
+      "tokens": 2706,
+      "profile": "public-native",
+      "filtered": 11,
+      "outside_policy": 11,
+      "sources": [
+        "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "9458c5369a870b444ead8682644e079bd4210446f6782d9d5ced0547d84fcf96"
+      ],
+      "matched": [],
+      "sequence": 18
+    },
+    {
+      "label": "old-kimi",
+      "topic": "Docker multi stage builds",
+      "mode": "deep",
+      "seconds": 17.583,
+      "status": "ok",
+      "request_id": "effe7c3a-1a21-4502-b384-976dc38ae418",
+      "searches": 1,
+      "fetches": 2,
+      "model_calls": 4,
+      "tokens": 4761,
+      "profile": "public-kimi",
+      "filtered": 11,
+      "outside_policy": 9,
+      "sources": [
+        "https://docs.docker.com/build/building/multi-stage/",
+        "https://docs.docker.com/learn/content/shrink-your-image-with-multi-stage-builds/"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "160c0cb5f30ec1aac3e83089e0d6128e160647aa026372d217d92a68b1a64059",
+        "882924883371e919923756a690924c6a51d5f4e1f4911d4e7116394c2a598e3d"
+      ],
+      "matched": [
+        "stage",
+        "build",
+        "copy --from"
+      ],
+      "sequence": 19,
+      "model": "kimi-code-plan-cn/k3.2-flash"
+    },
+    {
+      "label": "old-kimi",
+      "topic": "Как работает JavaScript Array map?",
+      "mode": "quick",
+      "seconds": 10.411,
+      "status": "ok",
+      "request_id": "7f1664b8-ba0f-4131-af9c-85141b87ff00",
+      "searches": 1,
+      "fetches": 1,
+      "model_calls": 3,
+      "tokens": 2747,
+      "profile": "public-kimi",
+      "filtered": 11,
+      "outside_policy": 9,
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "aa600fa2b0062acc6244ce81e40c538884d1d0745180b7d7dafa9d145e67bc25"
+      ],
+      "matched": [
+        "new array",
+        "callback"
+      ],
+      "sequence": 20,
+      "model": "kimi-code-plan-cn/k3.2-flash"
+    },
+    {
+      "label": "old-kimi",
+      "topic": "Docker multi stage builds",
+      "mode": "deep",
+      "seconds": 14.69,
+      "status": "ok",
+      "request_id": "e311f1d1-066d-4fe3-a12b-233130f81231",
+      "searches": 1,
+      "fetches": 2,
+      "model_calls": 4,
+      "tokens": 4933,
+      "profile": "public-kimi",
+      "filtered": 11,
+      "outside_policy": 9,
+      "sources": [
+        "https://docs.docker.com/build/building/multi-stage/",
+        "https://docs.docker.com/learn/content/shrink-your-image-with-multi-stage-builds/"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "160c0cb5f30ec1aac3e83089e0d6128e160647aa026372d217d92a68b1a64059",
+        "882924883371e919923756a690924c6a51d5f4e1f4911d4e7116394c2a598e3d"
+      ],
+      "matched": [
+        "stage",
+        "build",
+        "copy --from"
+      ],
+      "sequence": 21,
+      "model": "kimi-code-plan-cn/k3.2-flash"
+    },
+    {
+      "label": "native-kimi",
+      "topic": "Docker multi stage builds",
+      "mode": "deep",
+      "seconds": 20.996,
+      "status": "ok",
+      "request_id": "63913bac-ae0a-46f7-a897-5aa7410f5ad4",
+      "model": "moonshot.flash/k3.2-flash",
+      "searches": 2,
+      "fetches": 2,
+      "model_calls": 5,
+      "tokens": 7289,
+      "profile": "public-native",
+      "filtered": 22,
+      "outside_policy": 20,
+      "sources": [
+        "https://docs.docker.com/learn/content/shrink-your-image-with-multi-stage-builds/",
+        "https://docs.docker.com/build/building/multi-stage/"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "882924883371e919923756a690924c6a51d5f4e1f4911d4e7116394c2a598e3d",
+        "160c0cb5f30ec1aac3e83089e0d6128e160647aa026372d217d92a68b1a64059"
+      ],
+      "matched": [
+        "stage",
+        "build",
+        "copy --from"
+      ],
+      "sequence": 22
+    },
+    {
+      "label": "native-deepseek",
+      "topic": "Docker multi stage builds",
+      "mode": "deep",
+      "seconds": 1.731,
+      "status": "error",
+      "request_id": "53b7d3cb-eb42-4120-a953-31cfffb69421",
+      "code": "INVALID_STEP",
+      "sources": [],
+      "selection": [],
+      "sha256": [],
+      "matched": [],
+      "sequence": 23,
+      "model": null
+    },
+    {
+      "label": "native-deepseek",
+      "topic": "Как работает JavaScript Array map?",
+      "mode": "quick",
+      "seconds": 5.932,
+      "status": "ok",
+      "request_id": "4f443175-8612-4ea4-9673-12d1608268dd",
+      "model": "deepseek.docs/deepseek-flash",
+      "searches": 1,
+      "fetches": 1,
+      "model_calls": 3,
+      "tokens": 2713,
+      "profile": "public-native",
+      "filtered": 11,
+      "outside_policy": 11,
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "aa600fa2b0062acc6244ce81e40c538884d1d0745180b7d7dafa9d145e67bc25"
+      ],
+      "matched": [
+        "new array",
+        "callback"
+      ],
+      "sequence": 24
+    },
+    {
+      "label": "old-deepseek",
+      "topic": "Docker multi stage builds",
+      "mode": "deep",
+      "seconds": 12.997,
+      "status": "error",
+      "request_id": "4fe947de-2d8e-4ad2-9494-4ce8a67b231d",
+      "code": "MODEL_UNAVAILABLE",
+      "sources": [],
+      "selection": [],
+      "sha256": [],
+      "matched": [],
+      "sequence": 25,
+      "model": "deepseek/deepseek-flash"
+    },
+    {
+      "label": "old-deepseek",
+      "topic": "Как работает JavaScript Array map?",
+      "mode": "quick",
+      "seconds": 7.787,
+      "status": "ok",
+      "request_id": "e0e4962f-24d1-4761-ba43-c1d378045b2a",
+      "searches": 1,
+      "fetches": 1,
+      "model_calls": 3,
+      "tokens": 2675,
+      "profile": "public-kimi",
+      "filtered": 11,
+      "outside_policy": 9,
+      "sources": [
+        "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "aa600fa2b0062acc6244ce81e40c538884d1d0745180b7d7dafa9d145e67bc25"
+      ],
+      "matched": [
+        "new array",
+        "callback"
+      ],
+      "sequence": 26,
+      "model": "deepseek/deepseek-flash"
+    },
+    {
+      "label": "old-deepseek",
+      "topic": "Docker multi stage builds",
+      "mode": "deep",
+      "seconds": 13.483,
+      "status": "error",
+      "request_id": "6c72b4eb-7a69-459d-aa59-acb286fd63c5",
+      "code": "MODEL_UNAVAILABLE",
+      "sources": [],
+      "selection": [],
+      "sha256": [],
+      "matched": [],
+      "sequence": 27,
+      "model": "deepseek/deepseek-flash"
+    },
+    {
+      "label": "native-deepseek",
+      "topic": "Docker multi stage builds",
+      "mode": "deep",
+      "seconds": 9.594,
+      "status": "ok",
+      "request_id": "be9c75fa-58ee-4be9-82be-40bdfc256829",
+      "model": "deepseek.docs/deepseek-flash",
+      "searches": 1,
+      "fetches": 2,
+      "model_calls": 4,
+      "tokens": 5628,
+      "profile": "public-native",
+      "filtered": 11,
+      "outside_policy": 9,
+      "sources": [
+        "https://docs.docker.com/learn/content/shrink-your-image-with-multi-stage-builds/",
+        "https://docs.docker.com/build/building/multi-stage/"
+      ],
+      "selection": [
+        "model",
+        "model",
+        "model",
+        "model"
+      ],
+      "sha256": [
+        "882924883371e919923756a690924c6a51d5f4e1f4911d4e7116394c2a598e3d",
+        "160c0cb5f30ec1aac3e83089e0d6128e160647aa026372d217d92a68b1a64059"
+      ],
+      "matched": [
+        "stage",
+        "build",
+        "copy --from"
+      ],
+      "sequence": 28
+    }
+  ],
+  "opencode_parent": [
+    {
+      "route": "native",
+      "parent": "kimi-code-plan-cn/k3.2-flash",
+      "seconds": 25.929,
+      "rc": 0,
+      "calls": [
+        {
+          "status": "completed",
+          "model": "moonshot.flash/k3.2-flash",
+          "profile": "public-native",
+          "tool_ms": 13761
+        }
+      ],
+      "source_in_answer": true,
+      "mentions_new_array": true
+    },
+    {
+      "route": "old",
+      "parent": "kimi-code-plan-cn/k3.2-flash",
+      "seconds": 21.647,
+      "rc": 0,
+      "calls": [
+        {
+          "status": "completed",
+          "model": null,
+          "profile": "public-kimi",
+          "tool_ms": 11522
+        }
+      ],
+      "source_in_answer": true,
+      "mentions_new_array": true
+    },
+    {
+      "route": "old",
+      "parent": "deepseek/deepseek-flash",
+      "seconds": 12.438,
+      "rc": 0,
+      "calls": [
+        {
+          "status": "completed",
+          "model": null,
+          "profile": "public-kimi",
+          "tool_ms": 7486
+        }
+      ],
+      "source_in_answer": true,
+      "mentions_new_array": true
+    },
+    {
+      "route": "native",
+      "parent": "deepseek/deepseek-flash",
+      "seconds": 9.532,
+      "rc": 0,
+      "calls": [
+        {
+          "status": "completed",
+          "model": "deepseek.docs/deepseek-flash",
+          "profile": "public-native",
+          "tool_ms": 5502
+        }
+      ],
+      "source_in_answer": true,
+      "mentions_new_array": true
+    }
+  ]
+}

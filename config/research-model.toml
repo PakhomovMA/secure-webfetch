@@ -1,0 +1,40 @@
+schema_version = 4
+
+[agents.research]
+model_provider = "ollama.local"
+risk_profile = "research"
+runtime_profile = "research"
+
+[risk_profiles.research]
+deny_all_tools = true
+
+[runtime_profiles.research]
+max_tool_iterations = 7
+
+[providers.models.ollama.local]
+uri = "http://127.0.0.1:11434"
+model = "qwen3:14b"
+max_tokens = 768
+timeout_secs = 60
+temperature = 0.0
+provider_extra = { reasoning_effort = "none" }
+
+# Additional aliases stay inactive until selected in [agents.research].
+# Keep credentials outside this example. Use the private config and ZeroClaw CLI.
+[providers.models.moonshot.flash]
+endpoint = "code"
+model = "k3.2-flash"
+max_tokens = 768
+timeout_secs = 45
+extra_headers = { "User-Agent" = "ZeroClaw/0.9.1" }
+
+[providers.models.deepseek.docs]
+model = "deepseek-flash"
+max_tokens = 768
+timeout_secs = 45
+
+[providers.models.openai.docs]
+model = "gpt-4.1-mini"
+wire_api = "responses"
+max_tokens = 768
+timeout_secs = 45

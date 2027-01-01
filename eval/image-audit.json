@@ -1,0 +1,460 @@
+[
+  {
+    "image": "secure-retrieval-runtime:0.3",
+    "image_id": "sha256:074362d453655fae8df89ed1e105c0018728af1034e953f02773fa2287a86775",
+    "grype": "0.122.1",
+    "database_built": "2026-11-28T06:20:09Z",
+    "counts": {
+      "High": 15,
+      "Low": 3,
+      "Medium": 18,
+      "Negligible": 1
+    },
+    "package_matches": [
+      {
+        "id": "CVE-2026-119586",
+        "severity": "High",
+        "package": "sqlite-libs",
+        "installed": "3.53.4-r0",
+        "fix_state": "",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-107494",
+        "severity": "High",
+        "package": "libcrypto3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-107494",
+        "severity": "High",
+        "package": "libssl3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-124709",
+        "severity": "High",
+        "package": "libcrypto3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-124709",
+        "severity": "High",
+        "package": "libssl3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-119170",
+        "severity": "High",
+        "package": "python3",
+        "installed": "3.14.10-r2",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-121482",
+        "severity": "High",
+        "package": "libcrypto3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-84786",
+        "severity": "High",
+        "package": "libcrypto3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-121482",
+        "severity": "High",
+        "package": "libssl3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-84786",
+        "severity": "High",
+        "package": "libssl3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2025-15367",
+        "severity": "Medium",
+        "package": "python3",
+        "installed": "3.14.10-r2",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2025-60876",
+        "severity": "Medium",
+        "package": "busybox",
+        "installed": "1.37.0-r31",
+        "fix_state": "",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2025-60876",
+        "severity": "Medium",
+        "package": "busybox-binsh",
+        "installed": "1.37.0-r31",
+        "fix_state": "",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2025-60876",
+        "severity": "Medium",
+        "package": "ssl_client",
+        "installed": "1.37.0-r31",
+        "fix_state": "",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-119591",
+        "severity": "Medium",
+        "package": "sqlite-libs",
+        "installed": "3.53.4-r0",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-119379",
+        "severity": "High",
+        "package": "sqlite-libs",
+        "installed": "3.53.4-r0",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-119375",
+        "severity": "Medium",
+        "package": "sqlite-libs",
+        "installed": "3.53.4-r0",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-119376",
+        "severity": "Medium",
+        "package": "sqlite-libs",
+        "installed": "3.53.4-r0",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-119374",
+        "severity": "High",
+        "package": "sqlite-libs",
+        "installed": "3.53.4-r0",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-119378",
+        "severity": "Medium",
+        "package": "sqlite-libs",
+        "installed": "3.53.4-r0",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-95690",
+        "severity": "Medium",
+        "package": "libcrypto3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-95690",
+        "severity": "Medium",
+        "package": "libssl3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-119373",
+        "severity": "High",
+        "package": "sqlite-libs",
+        "installed": "3.53.4-r0",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-124249",
+        "severity": "Medium",
+        "package": "python3",
+        "installed": "3.14.10-r2",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-119371",
+        "severity": "Medium",
+        "package": "sqlite-libs",
+        "installed": "3.53.4-r0",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-116566",
+        "severity": "Medium",
+        "package": "python3",
+        "installed": "3.14.10-r2",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-16052",
+        "severity": "Low",
+        "package": "python3",
+        "installed": "3.14.10-r2",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-35190",
+        "severity": "Medium",
+        "package": "libcrypto3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-35190",
+        "severity": "Medium",
+        "package": "libssl3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-103995",
+        "severity": "Low",
+        "package": "python3",
+        "installed": "3.14.10-r2",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-115559",
+        "severity": "Medium",
+        "package": "python3",
+        "installed": "3.14.10-r2",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-107493",
+        "severity": "High",
+        "package": "libcrypto3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-107493",
+        "severity": "High",
+        "package": "libssl3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-119372",
+        "severity": "Medium",
+        "package": "sqlite-libs",
+        "installed": "3.53.4-r0",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-115791",
+        "severity": "Medium",
+        "package": "python3",
+        "installed": "3.14.10-r2",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-119377",
+        "severity": "Low",
+        "package": "sqlite-libs",
+        "installed": "3.53.4-r0",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-19552",
+        "severity": "Negligible",
+        "package": "python3",
+        "installed": "3.14.10-r2",
+        "fix_state": "unknown",
+        "fixed_in": []
+      }
+    ]
+  },
+  {
+    "image": "secure-retrieval-ingress:0.3",
+    "image_id": "sha256:2432aa99c83fe4104a2e2ee907367f681183190219817d9ad3490fea72e1536e",
+    "grype": "0.122.1",
+    "database_built": "2026-11-28T06:20:09Z",
+    "counts": {
+      "High": 10,
+      "Medium": 7
+    },
+    "package_matches": [
+      {
+        "id": "CVE-2026-107494",
+        "severity": "High",
+        "package": "libcrypto3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-107494",
+        "severity": "High",
+        "package": "libssl3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-124709",
+        "severity": "High",
+        "package": "libcrypto3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-124709",
+        "severity": "High",
+        "package": "libssl3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-121482",
+        "severity": "High",
+        "package": "libcrypto3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-84786",
+        "severity": "High",
+        "package": "libcrypto3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-121482",
+        "severity": "High",
+        "package": "libssl3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-84786",
+        "severity": "High",
+        "package": "libssl3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2025-60876",
+        "severity": "Medium",
+        "package": "busybox",
+        "installed": "1.37.0-r31",
+        "fix_state": "",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2025-60876",
+        "severity": "Medium",
+        "package": "busybox-binsh",
+        "installed": "1.37.0-r31",
+        "fix_state": "",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2025-60876",
+        "severity": "Medium",
+        "package": "ssl_client",
+        "installed": "1.37.0-r31",
+        "fix_state": "",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-95690",
+        "severity": "Medium",
+        "package": "libcrypto3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-95690",
+        "severity": "Medium",
+        "package": "libssl3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-35190",
+        "severity": "Medium",
+        "package": "libcrypto3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-35190",
+        "severity": "Medium",
+        "package": "libssl3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-107493",
+        "severity": "High",
+        "package": "libcrypto3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      },
+      {
+        "id": "CVE-2026-107493",
+        "severity": "High",
+        "package": "libssl3",
+        "installed": "3.5.9-r1",
+        "fix_state": "unknown",
+        "fixed_in": []
+      }
+    ]
+  }
+]

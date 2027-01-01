@@ -1,0 +1,32 @@
+x-cold: &cold
+  start_period: 12s
+  start_interval: 1s
+services:
+  gateway:
+    healthcheck: *cold
+  parser:
+    healthcheck: *cold
+  worker:
+    healthcheck: *cold
+  ingress:
+    healthcheck: *cold
+  search:
+    image: dmz-searx:public
+    pull_policy: never
+    network_mode: none
+    user: "977:977"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: {driver: none}
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m,uid=977,gid=977
+      - /var/cache/searxng:rw,noexec,nosuid,nodev,size=16m,uid=977,gid=977
+    pids_limit: 80
+    cpus: 1
+    mem_limit: 384m
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 2s
+      timeout: 2s
+      retries: 10

@@ -1,0 +1,15 @@
+use_default_settings:
+  engines:
+    keep_only: []
+server:
+  secret_key: disposable-offline-fixture
+  limiter: false
+  image_proxy: false
+search:
+  formats: [html, json]
+engines:
+  - name: docs
+    engine: dmz_fixture
+    shortcut: dfx
+    disabled: false
+plugins: {}

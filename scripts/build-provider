@@ -1,0 +1,23 @@
+#!/bin/sh
+# Build the isolated host adapter against the same source and lock as the agent.
+set -eu
+cd "$(dirname "$0")/.."
+root=$PWD
+rev=db1b7513a2eccb3c4999750781be02cb9cd0e615
+scratch=$(mktemp -d /tmp/dmz-provider.XXXXXX)
+trap 'rm -r "$scratch" </dev/null' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+mkdir -p .runtime
+git init -q "$scratch/up"
+git -C "$scratch/up" fetch --depth=1 https://github.com/zeroclaw-labs/zeroclaw "$rev"
+git -C "$scratch/up" checkout -q --detach FETCH_HEAD
+test "$(git -C "$scratch/up" rev-parse HEAD)" = "$rev"
+cd "$scratch/up"
+mkdir -p crates/zeroclaw-providers/src/bin
+cp "$root/research/provider.rs" crates/zeroclaw-providers/src/bin/dmz-provider.rs
+export CARGO_HOME="$scratch/cargo" CARGO_TARGET_DIR="$scratch/target"
+export CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16
+cargo build --locked --release --no-default-features -p zeroclaw-providers --bin dmz-provider -j6
+install -m 755 "$CARGO_TARGET_DIR/release/dmz-provider" "$root/.runtime/dmz-provider.new"
+mv "$root/.runtime/dmz-provider.new" "$root/.runtime/dmz-provider"

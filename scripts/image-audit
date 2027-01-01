@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+scratch=$(mktemp -d /tmp/retrieval-audit.XXXXXX)
+trap 'rm -rf "$scratch"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+export GRYPE_DB_AUTO_UPDATE=false GRYPE_CHECK_FOR_APP_UPDATE=false
+for image in runtime ingress; do
+    grype "docker:secure-retrieval-$image:0.3" -o json --file "$scratch/$image.json"
+done
+scripts/run eval/image_audit.py "$scratch/runtime.json" "$scratch/ingress.json" > "$scratch/report.json"
+mv "$scratch/report.json" eval/image-audit.json

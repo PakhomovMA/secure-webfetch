@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd -P)
+export DMZ_CALLER_DIR="$PWD"
+exec "$root/scripts/run" -m dmz.reader "$@"

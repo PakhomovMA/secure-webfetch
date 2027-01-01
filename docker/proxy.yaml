@@ -1,0 +1,13 @@
+# A separate networkless stack. Its operator supplies stdio tunnels from macOS.
+services:
+  fixture:
+    profiles: [offline-fixture-only]
+  gateway:
+    environment:
+      DMZ_PUBLIC: "1"
+      DMZ_OPERATOR_UPLINK: "1"
+    volumes:
+      - "${DMZ_CONFIG_DIR:?}/anchors:/etc/dmz-anchors:ro"
+  worker:
+    environment:
+      DMZ_PUBLIC: "1"

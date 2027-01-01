@@ -1,0 +1,11 @@
+*
+!pyproject.toml
+!uv.lock
+!dmz
+!dmz/*.py
+!docker
+!docker/nginx.conf
+!config
+!config/policy.json
+!docker/search-settings.yml
+!docker/search_server.py

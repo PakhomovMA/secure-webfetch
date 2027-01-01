@@ -1,0 +1,5 @@
+{
+  "mode": "offline-fixtures",
+  "hosts": ["docs.fixture.test", "fast.fixture.test", "third.fixture.test", "fourth.fixture.test"],
+  "deny_networks": []
+}

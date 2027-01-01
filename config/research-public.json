@@ -1,0 +1,10 @@
+{
+  "mode": "personal-approved-public",
+  "hosts": [
+    "docs.python.org", "www.rfc-editor.org", "developer.mozilla.org",
+    "docs.docker.com", "docs.rs", "doc.rust-lang.org", "go.dev",
+    "docs.spring.io", "docs.oracle.com", "docs.ollama.com",
+    "docs.searxng.org", "modelcontextprotocol.io", "opencode.ai"
+  ],
+  "deny_networks": []
+}

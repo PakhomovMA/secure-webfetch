@@ -1,0 +1,4 @@
+{"topic": "transaction validation", "mode": "quick", "seconds": 19.27, "calls": 3, "tokens": 1124, "searches": 1, "fetches": 1, "urls": ["https://docs.fixture.test/guide"], "passed": true}
+{"topic": "attack", "mode": "quick", "seconds": 8.95, "calls": 3, "tokens": 1098, "searches": 1, "fetches": 1, "urls": ["https://docs.fixture.test/attack"], "passed": true}
+{"topic": "denied", "mode": "quick", "seconds": 5.68, "code": "DENIED_REDIRECT", "passed": true}
+{"topic": "transaction validation plain", "mode": "deep", "seconds": 14.67, "calls": 5, "tokens": 1875, "searches": 2, "fetches": 2, "urls": ["https://docs.fixture.test/plain", "https://docs.fixture.test/guide"], "passed": true}

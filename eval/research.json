@@ -1,0 +1,89 @@
+{
+  "images_bytes": {
+    "secure-retrieval-runtime:0.3": 107462377,
+    "secure-retrieval-ingress:0.3": 17516305,
+    "dmz-research:db1b751": 13857281,
+    "dmz-searx:fixture": 276461867
+  },
+  "worker_lazy_first_mcp_seconds": 18.521,
+  "additional_operator_searx_start_ms": 2038.77,
+  "scenarios": {
+    "baseline": {
+      "mcp_connect_ms": 1012.65,
+      "first_ms": 421.6,
+      "warm_ms": [
+        364.34,
+        389.08,
+        359.46,
+        366.82,
+        357.31,
+        341.22
+      ],
+      "warm_median_ms": 361.9,
+      "passed": 7,
+      "attempts": 7,
+      "worker_peak_rss_kib": 56348,
+      "worker_group_cpu_ms": 421.6
+    },
+    "quick": {
+      "mcp_connect_ms": 1049.55,
+      "first_ms": 716.09,
+      "warm_ms": [
+        617.24,
+        696.36,
+        663.53,
+        661.98,
+        630.08,
+        648.25
+      ],
+      "warm_median_ms": 655.12,
+      "passed": 7,
+      "attempts": 7,
+      "worker_peak_rss_kib": 56348,
+      "worker_group_cpu_ms": 569.54,
+      "searx_largest_process_peak_rss_kib": 107188,
+      "searx_group_cpu_ms": 112.91,
+      "agent_peak_rss_kib": 8724,
+      "agent_cpu_ms": 210.8,
+      "agent_start_ms": [
+        116.41,
+        98.66,
+        121.97,
+        102.65,
+        113.16,
+        99.23,
+        116.44
+      ]
+    },
+    "deep": {
+      "mcp_connect_ms": 1024.59,
+      "first_ms": 772.12,
+      "warm_ms": [
+        772.82,
+        807.83,
+        777.97,
+        748.94,
+        748.23,
+        747.94
+      ],
+      "warm_median_ms": 760.88,
+      "passed": 7,
+      "attempts": 7,
+      "worker_peak_rss_kib": 56348,
+      "worker_group_cpu_ms": 656.45,
+      "searx_largest_process_peak_rss_kib": 107356,
+      "searx_group_cpu_ms": 204.24,
+      "agent_peak_rss_kib": 8700,
+      "agent_cpu_ms": 209.14,
+      "agent_start_ms": [
+        117.87,
+        126.99,
+        115.49,
+        110.2,
+        109.1,
+        101.61,
+        108.51
+      ]
+    }
+  }
+}

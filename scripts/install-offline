@@ -1,0 +1,105 @@
+#!/bin/sh
+# Operator entry point for the macOS release ZIP. The retrieval agent cannot call it.
+set -eu
+consumer=""
+if [ "${1:-}" = --project ]; then
+    consumer=$(CDPATH= cd -- "${2:?provide project directory}" && pwd -P)
+    shift 2
+fi
+[ "$#" -eq 0 ] || { echo 'usage: scripts/install-offline [--project PROJECT]' >&2; exit 2; }
+native_client=$(command -v opencode || true)
+cd "$(dirname "$0")/.."
+root=$(pwd -P)
+offline="$root/offline"
+runtime="$root/.runtime"
+fail() { echo "$*" >&2; exit 1; }
+
+[ "$(uname -s)/$(uname -m)" = Darwin/arm64 ] || fail "This transfer bundle requires macOS on Apple Silicon."
+[ -r offline/SHA256SUMS ] && [ -f "$offline/images.tar" ] || fail "Extract the complete release ZIP first."
+/usr/bin/shasum -a 256 --quiet -c offline/SHA256SUMS
+command -v docker >/dev/null || PATH="/Applications/Docker.app/Contents/Resources/bin:$PATH"
+command -v docker >/dev/null || fail "Install Docker Desktop with Compose and start the local engine."
+export PATH="$PATH:$offline/bin"
+client_binary=${native_client:-$offline/bin/opencode}
+case "$("$client_binary" --version 2>/dev/null)" in
+    'opencode v2.'*) ;;
+    *)
+        client_binary="$offline/bin/opencode"
+        case "$("$client_binary" --version 2>/dev/null)" in
+            'opencode v2.'*) ;;
+            *) fail "This bundle requires OpenCode v2. Use a current transfer ZIP." ;;
+        esac
+        ;;
+esac
+uv_binary="$offline/bin/uv"
+if command -v uv >/dev/null && [ "$(uv --version 2>/dev/null | cut -d' ' -f1-2)" = "uv 0.12.22" ]; then
+    uv_binary=$(command -v uv)
+fi
+endpoint=${DOCKER_HOST:-$(docker context inspect --format '{{.Endpoints.docker.Host}}')}
+case "$endpoint" in unix://*) ;; *) fail "Select a local Docker Desktop context before installation." ;; esac
+if ! docker info >/dev/null 2>&1; then docker desktop start --timeout 90; fi
+docker compose version --short
+case "$(docker info --format '{{.OSType}}/{{.Architecture}}')" in
+    linux/aarch64|linux/arm64) ;;
+    *) fail "Use the local Linux ARM64 engine." ;;
+esac
+
+umask 077
+mkdir -p "$runtime"
+mkdir "$runtime/install.lock" || fail "Another installation owns .runtime/install.lock. Check its process before retrying."
+scratch=$(mktemp -d "$runtime/install.XXXXXX")
+trap 'rm -rf "$scratch"; rmdir "$runtime/install.lock"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+DMZ_CONFIG_DIR="$runtime/operator"
+: "${DMZ_PORT:=$(cat "$runtime/port" 2>/dev/null || /usr/bin/perl -MIO::Socket::INET -e 'for $p (18741,0) { $s = IO::Socket::INET->new(LocalAddr=>"127.0.0.1",LocalPort=>$p,Listen=>1); if ($s) { print $s->sockport; exit } } die "no loopback port"')}"
+: "${COMPOSE_PROJECT_NAME:=$(cat "$runtime/project" 2>/dev/null || { printf dmz-install-; printf %s "$root" | shasum -a 256 | cut -c1-12; })}"
+if [ -f "$runtime/port" ] && [ "$(cat "$runtime/port")" != "$DMZ_PORT" ]; then
+    fail "This installation already uses a different port. See .runtime/port."
+fi
+if [ -f "$runtime/project" ] && [ "$(cat "$runtime/project")" != "$COMPOSE_PROJECT_NAME" ]; then
+    fail "This installation already owns a different Compose project. See .runtime/project."
+fi
+export DMZ_CONFIG_DIR DMZ_PORT COMPOSE_PROJECT_NAME DMZ_LAZY=0
+export UV_OFFLINE=1 UV_PYTHON_DOWNLOADS=never UV_CACHE_DIR="$scratch/uv-cache"
+export UV_PROJECT_ENVIRONMENT="$runtime/venv"
+compose() { docker compose --env-file /dev/null -f "$root/compose.yaml" "$@"; }
+for id in $(compose ps -aq); do
+    owner=$(docker inspect --format '{{index .Config.Labels "com.docker.compose.project.working_dir"}}' "$id")
+    [ "$owner" = "$root" ] || fail "Compose project belongs to another directory. Choose a separate COMPOSE_PROJECT_NAME and DMZ_PORT."
+done
+
+if [ ! -d "$runtime/python" ]; then
+    tar -xzf "$offline/cpython.tar.gz" -C "$scratch"
+    mv "$scratch/python" "$runtime/python"
+fi
+if [ ! -x "$runtime/venv/bin/python3" ]; then
+    "$uv_binary" --no-config venv --python "$runtime/python/bin/python3.14" "$runtime/venv"
+fi
+"$uv_binary" --no-config pip sync --python "$runtime/venv/bin/python3" --require-hashes \
+    --no-index --find-links "$offline/wheels" --only-binary :all: "$offline/requirements.txt"
+scripts/run -m dmz.provision
+scripts/run -c 'from dmz.local import config_dir, loopback_url; from dmz.policy import PolicyStore; loopback_url(); PolicyStore(config_dir() / "policy/policy.json", False).current()'
+images_ready=true
+while read -r tag expected; do
+    actual=$(docker image inspect --format '{{.Id}}' "$tag" 2>/dev/null || true)
+    [ "$actual" = "$expected" ] || images_ready=false
+done < "$offline/images.list"
+if [ "$images_ready" = false ]; then docker image load -i "$offline/images.tar"; fi
+compose up -d --no-build --pull never --wait --wait-timeout 60
+printf '%s\n' "$DMZ_PORT" > "$scratch/port"
+mv "$scratch/port" "$runtime/port"
+printf '%s\n' "$COMPOSE_PROJECT_NAME" > "$scratch/project"
+mv "$scratch/project" "$runtime/project"
+scripts/run -m dmz.smoke
+
+# Exercise OpenCode discovery with disposable state and only loopback connectivity.
+# The operator's configured providers and unrelated MCP registrations stay outside this check.
+profile='(version 1)(allow default)(deny network-outbound)(allow network-outbound (remote ip "localhost:*"))'
+mkdir -p "$scratch/home"
+env -i HOME="$scratch/home" PATH="$PATH" DMZ_CONFIG_DIR="$DMZ_CONFIG_DIR" DMZ_PORT="$DMZ_PORT" \
+    XDG_CONFIG_HOME="$scratch/config" XDG_CACHE_HOME="$scratch/cache" XDG_DATA_HOME="$scratch/data" \
+    XDG_STATE_HOME="$scratch/state" UV_CACHE_DIR="$UV_CACHE_DIR" OPENCODE_DISABLE_MODELS_FETCH=1 NO_COLOR=1 \
+    /usr/bin/sandbox-exec -p "$profile" "$runtime/venv/bin/python3" -B -m dmz.opencode_probe "$client_binary"
+if [ -n "$consumer" ]; then scripts/connect "$consumer"; fi
+echo "Offline installation verified with OpenCode $("$client_binary" --version)."

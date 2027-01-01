@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+if [ -x "$PWD/offline/bin/uv" ]; then
+    # An extracted transfer bundle owns its interpreter, identity and default port.
+    UV_PROJECT_ENVIRONMENT="$PWD/.runtime/venv"
+    : "${DMZ_CONFIG_DIR:=$PWD/.runtime/operator}"
+    if [ -z "${DMZ_PORT:-}" ] && [ -f .runtime/port ]; then
+        DMZ_PORT=$(cat .runtime/port)
+    fi
+    if [ -z "${COMPOSE_PROJECT_NAME:-}" ] && [ -f .runtime/project ]; then
+        COMPOSE_PROJECT_NAME=$(cat .runtime/project)
+    fi
+    export UV_PROJECT_ENVIRONMENT DMZ_CONFIG_DIR DMZ_PORT COMPOSE_PROJECT_NAME
+    if [ "${1:-}" = setup ]; then
+        exec scripts/install-offline
+    fi
+    [ -x "$UV_PROJECT_ENVIRONMENT/bin/python3" ] || { echo "Run scripts/install-offline first." >&2; exit 2; }
+    exec "$UV_PROJECT_ENVIRONMENT/bin/python3" -B "$@"
+fi
+: "${UV_PROJECT_ENVIRONMENT:=${XDG_DATA_HOME:-$HOME/.local/share}/secure-retrieval-dmz/venv}"
+UV_PYTHON_INSTALL_DIR=${UV_PYTHON_INSTALL_DIR:-$(dirname "$UV_PROJECT_ENVIRONMENT")/python}
+export UV_PROJECT_ENVIRONMENT UV_PYTHON_INSTALL_DIR PYTHONDONTWRITEBYTECODE=1
+if [ "${1:-}" = setup ]; then
+    uv python install --no-bin --install-dir "$UV_PYTHON_INSTALL_DIR" \
+        --python-downloads-json-url "file://$PWD/config/python-downloads.json" 3.14.10
+    uv sync --frozen --python 3.14.10
+    set -- -m dmz.provision
+fi
+exec uv run --project . --offline --frozen --no-sync python -B "$@"

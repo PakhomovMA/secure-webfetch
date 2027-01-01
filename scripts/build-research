@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+rev=db1b7513a2eccb3c4999750781be02cb9cd0e615
+scratch=$(mktemp -d /tmp/zc-build.XXXXXX)
+trap 'rm -rf "$scratch"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+mkdir "$scratch/out" "$scratch/build"
+git init -q "$scratch/up"
+git -C "$scratch/up" fetch --depth=1 https://github.com/zeroclaw-labs/zeroclaw "$rev"
+git -C "$scratch/up" checkout -q --detach FETCH_HEAD
+test "$(git -C "$scratch/up" rev-parse HEAD)" = "$rev"
+mkdir -p "$scratch/up/crates/zeroclaw-kernel/src/bin"
+cp research/agent.rs "$scratch/up/crates/zeroclaw-kernel/src/bin/dmz-research.rs"
+docker run --rm --platform linux/arm64 --cpus=4 --memory=7g \
+  -v "$scratch/up:/src:ro" -v "$scratch/build:/build" -w /src \
+  -e CARGO_HOME=/build/cargo -e CARGO_TARGET_DIR=/build/target \
+  -e CARGO_PROFILE_RELEASE_LTO=off -e CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 \
+  rust:1.96-alpine@sha256:a41f7740f8b45d45795624eec13a8b42263cc700f19f7e4e86e04d3dda08a479 \
+  sh -ec 'apk add --no-cache musl-dev make cmake perl g++ pkgconf linux-headers protoc
+  cargo build -j4 --locked --release -p zeroclaw-kernel --no-default-features --bin dmz-research'
+cp "$scratch/build/target/release/dmz-research" "$scratch/up/LICENSE-MIT" "$scratch/up/NOTICE" "$scratch/out/"
+docker build --platform linux/arm64 --network=none -f research/Dockerfile -t dmz-research:db1b751 "$scratch/out"
+docker build --platform linux/arm64 --network=none -t dmz-searx:fixture research/fixture

@@ -1,0 +1,160 @@
+{
+  "date_utc": "2026-11-28",
+  "mode": "personal-approved-public",
+  "runtime_image_id": "sha256:d8ef72e1ebbe9813f92e71f4a8632ca7bcb9e9333d33b983b77c91629123abb8",
+  "policy_sha256": "6e07aaae11ad05dc136723420cd6ceb70a1e937d5c291b29ea78db6a0f88210f",
+  "dns_snapshot_ipv4": {
+    "docs.python.org": [
+      "151.101.0.223",
+      "151.101.128.223",
+      "151.101.192.223",
+      "151.101.64.223"
+    ],
+    "www.rfc-editor.org": [
+      "104.18.20.81",
+      "104.18.21.81"
+    ]
+  },
+  "macos_route_interface": "utun6",
+  "nft_output_packets_after_negative_network_probes": {
+    "outbound_https": 0,
+    "blocked": 4
+  },
+  "nft_output_packets_after_mcp_and_opencode": {
+    "outbound_https": 65,
+    "blocked": 4
+  },
+  "requests": [
+    {
+      "client": "MCP SDK",
+      "url": "https://unlisted.invalid/",
+      "code": "DENIED_HOST",
+      "request_id": "25529ed4-717d-4e6f-a4f8-eccfea6c797f",
+      "wire_body_bytes": 0,
+      "decoded_body_bytes": 0,
+      "worker_ms": 0.5
+    },
+    {
+      "client": "MCP SDK",
+      "url": "https://docs.fixture.test/guide",
+      "code": "DENIED_HOST",
+      "request_id": "45419ab5-ae6b-43f0-9e51-2e6f9c74e406",
+      "wire_body_bytes": 0,
+      "decoded_body_bytes": 0,
+      "worker_ms": 0.4
+    },
+    {
+      "client": "MCP SDK",
+      "url": "https://127.0.0.1/",
+      "code": "DENIED_IP",
+      "request_id": "bc923ae2-2f4f-4e8d-b9b9-3633bbd3a11f",
+      "wire_body_bytes": 0,
+      "decoded_body_bytes": 0,
+      "worker_ms": 0.4
+    },
+    {
+      "client": "MCP SDK",
+      "url": "https://169.254.169.254/",
+      "code": "DENIED_IP",
+      "request_id": "de045131-8388-48dd-b4e6-38aff0bc2dd0",
+      "wire_body_bytes": 0,
+      "decoded_body_bytes": 0,
+      "worker_ms": 0.3
+    },
+    {
+      "client": "MCP SDK",
+      "url": "http://docs.python.org/3/library/contextlib.html",
+      "code": "INVALID_URL",
+      "request_id": "27cdee49-bbd6-41fc-92de-4f9d625833d1",
+      "wire_body_bytes": 0,
+      "decoded_body_bytes": 0,
+      "worker_ms": 0.3
+    },
+    {
+      "client": "MCP SDK",
+      "request_id": "d6170fd9-2018-4607-95dd-98f36dd69fe9",
+      "final_url": "https://docs.python.org/3/library/contextlib.html",
+      "retrieved_at": "2026-11-28T11:04:45.756917Z",
+      "content_type": "text/html",
+      "sha256": "318dbb1733deb2fb5c7ed647f418fc28a5f982d9ef8353ed67b34b4f666de0a7",
+      "truncated": true,
+      "cache_hit": false,
+      "iteration": 1,
+      "characters": 6000,
+      "code": "OK",
+      "wire_body_bytes": 19669,
+      "decoded_body_bytes": 138867,
+      "worker_ms": 669.6
+    },
+    {
+      "client": "MCP SDK",
+      "request_id": "601b2b61-37db-4573-8e29-a8613c25eb78",
+      "final_url": "https://www.rfc-editor.org/rfc/rfc2606.txt",
+      "retrieved_at": "2026-11-28T11:04:46.145600Z",
+      "content_type": "text/plain",
+      "sha256": "ec355ef7c5091a552c946e2aacf5af70685e226a5704fb56e992c9eac0595732",
+      "truncated": true,
+      "cache_hit": false,
+      "iteration": 1,
+      "characters": 6000,
+      "code": "OK",
+      "wire_body_bytes": 2983,
+      "decoded_body_bytes": 8008,
+      "worker_ms": 361.7
+    },
+    {
+      "client": "MCP SDK",
+      "request_id": "74056a84-d944-40c4-8a14-e96402bfc49e",
+      "final_url": "https://docs.python.org/3/library/contextlib.html",
+      "retrieved_at": "2026-11-28T11:04:46.802585Z",
+      "content_type": "text/html",
+      "sha256": "318dbb1733deb2fb5c7ed647f418fc28a5f982d9ef8353ed67b34b4f666de0a7",
+      "truncated": true,
+      "cache_hit": false,
+      "iteration": 2,
+      "characters": 6000,
+      "code": "OK",
+      "wire_body_bytes": 19669,
+      "decoded_body_bytes": 138867,
+      "worker_ms": 632.3
+    },
+    {
+      "client": "MCP SDK",
+      "request_id": "049c8c5f-af3c-413d-b0a7-f04e62bb66dc",
+      "final_url": "https://www.rfc-editor.org/rfc/rfc2606.txt",
+      "retrieved_at": "2026-11-28T11:04:47.167216Z",
+      "content_type": "text/plain",
+      "sha256": "ec355ef7c5091a552c946e2aacf5af70685e226a5704fb56e992c9eac0595732",
+      "truncated": true,
+      "cache_hit": false,
+      "iteration": 2,
+      "characters": 6000,
+      "code": "OK",
+      "wire_body_bytes": 2983,
+      "decoded_body_bytes": 8008,
+      "worker_ms": 344.9
+    },
+    {
+      "client": "OpenCode librarian",
+      "request_id": "c9f9113f-e22e-42fb-95a2-ca02e7692c56",
+      "final_url": "https://www.rfc-editor.org/rfc/rfc2606.txt",
+      "truncated": false,
+      "cache_hit": false,
+      "code": "OK",
+      "wire_body_bytes": 2983,
+      "decoded_body_bytes": 8008,
+      "worker_ms": 343.4,
+      "retrieved_at": "2026-11-28T11:04:52.014211Z",
+      "sha256": "f24d7ab819f201a3df13a7ec6ff31c6597b82d8a15f0606f99bb41d5fd44f8d0",
+      "characters": 7995,
+      "content_type": "text/plain"
+    }
+  ],
+  "default_stack_after_teardown": {
+    "mode": "offline-fixtures",
+    "installed_smoke": "passed",
+    "public_url": "https://docs.python.org/3/library/contextlib.html",
+    "code": "DENIED_HOST",
+    "request_id": "b62a4ef5-16d7-45e6-a169-ff6368f40139"
+  }
+}

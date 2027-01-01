@@ -1,0 +1,86 @@
+{
+  "version": "0.3",
+  "lazy_start_seconds": 18.07,
+  "scenarios": [
+    {
+      "parallel": 1,
+      "requests": 4,
+      "end_to_end_ms": {
+        "p50": 404.36,
+        "p95": 419.17
+      },
+      "queue_ms": {
+        "p50": 0.01,
+        "p95": 0.01
+      },
+      "network_ms": {
+        "p50": 361.67,
+        "p95": 366.03
+      },
+      "extract_ms": {
+        "p50": 27.94,
+        "p95": 37.92
+      },
+      "wire_bytes": 84,
+      "worker_cpu_ms": 61.24,
+      "worker_peak_mib": 66.95,
+      "parser_peak_mib": 59.94,
+      "worker_fds_before": 9,
+      "worker_fds_after": 9
+    },
+    {
+      "parallel": 4,
+      "requests": 16,
+      "end_to_end_ms": {
+        "p50": 451.28,
+        "p95": 464.54
+      },
+      "queue_ms": {
+        "p50": 0.01,
+        "p95": 0.01
+      },
+      "network_ms": {
+        "p50": 376.47,
+        "p95": 384.73
+      },
+      "extract_ms": {
+        "p50": 46.01,
+        "p95": 59.58
+      },
+      "wire_bytes": 336,
+      "worker_cpu_ms": 124.06,
+      "worker_peak_mib": 66.95,
+      "parser_peak_mib": 63.19,
+      "worker_fds_before": 9,
+      "worker_fds_after": 13
+    },
+    {
+      "parallel": 8,
+      "requests": 32,
+      "end_to_end_ms": {
+        "p50": 474.44,
+        "p95": 525.67
+      },
+      "queue_ms": {
+        "p50": 0.01,
+        "p95": 0.02
+      },
+      "network_ms": {
+        "p50": 381.28,
+        "p95": 393.51
+      },
+      "extract_ms": {
+        "p50": 53.43,
+        "p95": 97.31
+      },
+      "wire_bytes": 672,
+      "worker_cpu_ms": 484.34,
+      "worker_peak_mib": 66.95,
+      "parser_peak_mib": 63.19,
+      "worker_fds_before": 13,
+      "worker_fds_after": 18
+    }
+  ],
+  "origin_peak": 8,
+  "origin_per_host_peak": 2
+}

@@ -1,0 +1,98 @@
+name: secure-retrieval-dmz
+x-sandbox: &sandbox
+  user: "65532:65532"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777"]
+  pids_limit: 48
+  mem_limit: 256m
+  cpus: 1
+  ulimits:
+    nofile: {soft: 256, hard: 256}
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: {max-size: "2m", max-file: "2"}
+x-runtime: &runtime
+  <<: *sandbox
+  image: secure-retrieval-runtime:0.3
+  pull_policy: never
+  build: {context: ., dockerfile: docker/Dockerfile}
+x-check: &check
+  interval: 5s
+  timeout: 4s
+  retries: 3
+  start_period: 5s
+services:
+  gateway:
+    <<: *runtime
+    command: [gateway]
+    network_mode: none
+    volumes: ["gateway:/gateway", "trust:/trust:ro", "origin:/origin:ro", "${DMZ_CONFIG_DIR:-${HOME}/.config/secure-retrieval-dmz}/policy:/etc/dmz:ro"]
+    healthcheck:
+      <<: *check
+      test: ["CMD", "/opt/dmz/.venv/bin/python", "-m", "dmz.runtime", "probe", "/gateway/gateway.sock"]
+  fixture:
+    <<: *runtime
+    command: [fixture]
+    network_mode: none
+    volumes: ["trust:/trust", "origin:/origin"]
+  parser:
+    <<: *runtime
+    command: [parser]
+    network_mode: none
+    mem_limit: 448m
+    cpus: 2
+    volumes: ["parser:/parser"]
+    healthcheck:
+      <<: *check
+      test: ["CMD", "/opt/dmz/.venv/bin/python", "-m", "dmz.runtime", "probe", "/parser/parser.sock"]
+  worker:
+    <<: *runtime
+    command: [service]
+    network_mode: none
+    mem_limit: 640m
+    cpus: 2
+    stop_grace_period: 22s
+    volumes: ["gateway:/gateway:ro", "api:/api", "parser:/parser:ro", "${DMZ_CONFIG_DIR:-${HOME}/.config/secure-retrieval-dmz}/policy:/etc/dmz:ro"]
+    depends_on: {gateway: {condition: service_healthy}, parser: {condition: service_healthy}}
+    environment:
+      DMZ_CACHE_TTL: "${DMZ_CACHE_TTL:-0}"
+      DMZ_SINGLEFLIGHT: "${DMZ_SINGLEFLIGHT:-1}"
+      DMZ_TOTAL: "${DMZ_TOTAL:-8}"
+      DMZ_PER_HOST: "${DMZ_PER_HOST:-2}"
+      DMZ_QUEUE: "${DMZ_QUEUE:-16}"
+      DMZ_DEADLINE: "${DMZ_DEADLINE:-18}"
+    healthcheck:
+      <<: *check
+      test: ["CMD", "/opt/dmz/.venv/bin/python", "-m", "dmz.runtime", "probe", "/api/service.sock"]
+  ingress:
+    <<: *sandbox
+    image: secure-retrieval-ingress:0.3
+    pull_policy: never
+    build: {context: ., dockerfile: docker/Ingress.Dockerfile}
+    depends_on: {worker: {condition: service_healthy}}
+    ports: ["127.0.0.1:${DMZ_PORT:-18741}:8080"]
+    networks: [ingress]
+    volumes: ["api:/api:ro"]
+    secrets: [dmz_ca, ingress_cert, ingress_key]
+    healthcheck:
+      <<: *check
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8081/ready"]
+volumes:
+  trust: &small
+    driver: local
+    driver_opts: {type: tmpfs, device: tmpfs, o: "size=128k,uid=65532,gid=65532,mode=0755,nosuid,nodev,noexec"}
+  origin: *small
+  api: *small
+  gateway: *small
+  parser: *small
+secrets:
+  dmz_ca: {file: "${DMZ_CONFIG_DIR:-${HOME}/.config/secure-retrieval-dmz}/tls/ca.pem"}
+  ingress_cert: {file: "${DMZ_CONFIG_DIR:-${HOME}/.config/secure-retrieval-dmz}/tls/ingress.pem"}
+  ingress_key: {file: "${DMZ_CONFIG_DIR:-${HOME}/.config/secure-retrieval-dmz}/tls/ingress.key"}
+networks:
+  ingress:
+    driver: bridge
+    driver_opts: {com.docker.network.bridge.enable_ip_masquerade: "false"}

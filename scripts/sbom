@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+scratch=$(mktemp -d /tmp/retrieval-sbom.XXXXXX)
+trap 'rm -rf "$scratch"' EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+for image in runtime ingress; do
+    docker scout sbom "local://secure-retrieval-$image:0.3" --format spdx -o "$scratch/image.json"
+    gzip -nc9 "$scratch/image.json" > "$scratch/$image.spdx.json.gz"
+    mv "$scratch/$image.spdx.json.gz" "eval/"
+done
