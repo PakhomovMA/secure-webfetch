@@ -1,5 +1,9 @@
 # Secure Agent Retrieval DMZ implementation state
 
+## 2027-01-01 · Deep Research decision
+
+[ADR-0001](docs/adr/0001-secure-deep-research.md) records the agreed direction, alternatives, proposed budgets, safety constraints, acceptance checks and rollback. DR-01 and DR-09 can start independently. The current Deep mode remains the baseline. This decision introduces no runtime changes.
+
 **Workstation transfer revision verified on November 28, 2026.** See the final section for installation, model and proxy evidence. The release is installed on the tested Apple Silicon host. The default stack is running with the offline fixture policy. After teardown of the temporary public stack, `make smoke` completed against the installed MCP adapter and loopback mTLS service. The optional host broker runs only when the operator starts it.
 
 The [v0.3 technical baseline](docs/specification-v0.3.md) includes the current workstation deployment notes. The operator authorized architectural refinements while retaining the original trust boundaries. The starting directory was empty and had no Git metadata.

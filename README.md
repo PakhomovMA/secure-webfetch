@@ -1,12 +1,14 @@
 # Secure Agent Retrieval DMZ
 
+[ADR-0001 · План развития Deep Research](docs/adr/0001-secure-deep-research.md) описывает переход от текущего итеративного поиска к проверяемому исследованию. Работы DR-01…DR-09 запланированы. Инструкции ниже относятся к существующей версии.
+
 **Провайдер ZeroClaw выбирается в конфигурации.** Один раз выполните `make provider` для уже собранного стека. В `.runtime/zeroclaw/config.toml` измените `agents.research.model_provider`. Следующая задача использует выбранную модель. [Настройка и ограничения](docs/zeroclaw.md) · [Проверка фабрики](eval/native-provider.md)
 
 **Живой поиск** использует выбранную оператором модель. Шаблон новой установки выбирает локальную Ollama. Активную модель можно проверить командой `scripts/research --public --check`. Облачные профили передают тему и фрагменты внешней модели. Для разового поиска выполните `scripts/research --public "JavaScript Array map"`. Для OpenCode запустите `scripts/research --public` без темы, затем в другом терминале `scripts/research-opencode "JavaScript Array map"`. [Сравнение Kimi и DeepSeek](eval/cloud-comparison.md) · [Локальный профиль](eval/public-local.md)
 
 A local documentation retrieval service for OpenCode and other MCP clients. The only tool, `secure_fetch`, returns bounded plaintext with untrusted provenance. The default installation can reach four synthetic documentation origins. Docker Desktop runs a persistent worker shared by every client session.
 
-**For daily use in OpenCode**, follow the [workstation installation instructions](INSTALL_AGENT.md). A project connected to the running proxy instance can use the short `secure-research` skill immediately. The macOS Apple Silicon release includes both Linux ARM64 images, host dependencies and the native proxy library. [Proxy commands and troubleshooting](docs/operator-proxy.md)
+For an existing workstation bundle, follow the [workstation installation instructions](INSTALL_AGENT.md). The offline ZIP is distributed separately. For a fresh Git clone, use the source instructions below and the [ZeroClaw guide](docs/zeroclaw.md). [Proxy commands and troubleshooting](docs/operator-proxy.md)
 
 The commands below are for development and verification from source.
 
