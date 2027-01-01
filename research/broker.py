@@ -2,6 +2,7 @@
 
 import argparse
 import asyncio
+import fcntl
 import json
 import logging
 import os
@@ -19,6 +20,7 @@ from pydantic import ValidationError
 from dmz.contract import Denial
 from dmz.local import client_context, config_dir, loopback_url
 
+from .activation import operator_lock
 from .contract import Error, Task, socket_path
 from .native import provider
 from .turn import ManagedSearch, Stop, Turn, require
@@ -186,7 +188,19 @@ async def execute(task, request_id, image, backend, public, metrics):
         return await run_agent(turn, image, metrics)
 
 
-async def serve(public, local_eval=False, on_ready=None, audit=True, search_container=None):
+async def serve(
+    public, local_eval=False, on_ready=None, audit=True, search_container=None, idle=None,
+    activation_fd=None,
+):
+    # Auto mode inherits a lock from the client that started the supervisor.
+    with operator_lock() if activation_fd is None else nullcontext(activation_fd) as lock:
+        if activation_fd is None:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            os.pwrite(lock, b"0", 0)
+        await serve_locked(public, local_eval, on_ready, audit, search_container, idle, lock)
+
+
+async def serve_locked(public, local_eval, on_ready, audit, search_container, idle, lock):
     path = socket_path()
     info = path.parent.lstat()
     require(stat.S_ISDIR(info.st_mode) and info.st_uid == os.getuid() and not info.st_mode & 0o077)
@@ -227,12 +241,16 @@ async def serve(public, local_eval=False, on_ready=None, audit=True, search_cont
         )
         services = (SearchClient if local_eval else Fixture)(fixture)
     clients = set()
+    activity = asyncio.Event()
+    last_active = time.monotonic()
 
     async def handle(reader, writer):
+        nonlocal last_active
         request_id = uuid4()
         started = time.monotonic()
         metrics = {}
         clients.add(asyncio.current_task())
+        activity.set()
         jobs = []
         code = "UNAVAILABLE"
         try:
@@ -268,6 +286,8 @@ async def serve(public, local_eval=False, on_ready=None, audit=True, search_cont
                     job.cancel()
             await asyncio.gather(*jobs, return_exceptions=True)
             clients.discard(asyncio.current_task())
+            last_active = time.monotonic()
+            activity.set()
             if audit:
                 metrics.update(
                     request_id=str(request_id),
@@ -288,6 +308,22 @@ async def serve(public, local_eval=False, on_ready=None, audit=True, search_cont
             writer.close()
 
     stop = asyncio.Event()
+
+    async def wait_idle():
+        while True:
+            activity.clear()
+            if clients:
+                await activity.wait()
+                continue
+            remaining = idle - (time.monotonic() - last_active)
+            if remaining <= 0:
+                return
+            try:
+                async with asyncio.timeout(remaining):
+                    await activity.wait()
+            except TimeoutError:
+                pass
+
     for sig in (signal.SIGTERM, signal.SIGINT):
         asyncio.get_running_loop().add_signal_handler(sig, stop.set)
     try:
@@ -302,8 +338,19 @@ async def serve(public, local_eval=False, on_ready=None, audit=True, search_cont
                 raise Stop("UNAVAILABLE")
         async with await asyncio.start_unix_server(handle, path, limit=2048, backlog=4):
             path.chmod(0o600)
+            os.pwrite(lock, b"1", 0)
+            last_active = time.monotonic()
             if on_ready:
                 await on_ready(stop)
+            elif idle is not None:
+                print("Research broker ready", file=sys.stderr, flush=True)
+                tasks = [asyncio.create_task(wait_idle()), asyncio.create_task(stop.wait())]
+                try:
+                    await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+                finally:
+                    for task in tasks:
+                        task.cancel()
+                    await asyncio.gather(*tasks, return_exceptions=True)
             else:
                 await stop.wait()
     finally:

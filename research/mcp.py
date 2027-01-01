@@ -2,18 +2,24 @@
 
 import asyncio
 import logging
+import os
 from uuid import uuid4
 
 from mcp import types
 from mcp.server.fastmcp import FastMCP
 from pydantic import ValidationError
 
-from .contract import Error, Result, Task, socket_path
+from .activation import activated_connection, connect
+from .contract import Error, Result, Task
 
 
-async def delegate(task):
+async def delegate(task, auto=False):
+    if auto:
+        reader, writer = await activated_connection()
+    else:
+        async with asyncio.timeout(5):
+            reader, writer = await connect()
     async with asyncio.timeout(100):
-        reader, writer = await asyncio.open_unix_connection(socket_path(), limit=65536)
         try:
             writer.write(task.model_dump_json().encode() + b"\n")
             await writer.drain()
@@ -46,7 +52,7 @@ class ResearchMCP(FastMCP):
             result = Error.create(request_id=uuid4(), code="INVALID_TASK")
         else:
             try:
-                result = await delegate(task)
+                result = await delegate(task, auto=os.getenv("DMZ_RESEARCH_AUTO") == "1")
             except FileNotFoundError, ConnectionRefusedError:
                 result = Error.create(request_id=uuid4(), code="BROKER_OFFLINE")
             except Exception:  # noqa: BLE001 - never echo remote exception details

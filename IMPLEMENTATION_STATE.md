@@ -1,5 +1,21 @@
 # Secure Agent Retrieval DMZ implementation state
 
+## 2027-01-02 · MAX-23 ZeroClaw capabilities
+
+The offline Rust probe produced identical observations on ZeroClaw `db1b7513` and upstream `cc982472`. The real native child saw only the supplied read tool, shared its parent's PID and workspace and started with a fresh transcript. The memory checks covered the empty backend, scoped SQLite access and per-session deletion. The execution tree check preserved the final iteration for the root.
+
+Keep `NoneMemory` and the supplied-only tool registry. DR-02 stores research evidence in broker RAM per task. The broker retains ownership of separate containers for any DR-07 experiments. [API, decisions and reproduction](docs/zeroclaw-dr01.md)
+
+## 2027-01-02 · MAX-32 on-demand research operator
+
+The OpenCode research profiles enable `--auto`. The client validates the request, starts a fixed detached operator under a private lock and waits for its socket before sending the task. The operator owns its Compose project and shuts it down after 120 seconds of inactivity by default. Manual brokers and concurrent first calls share the lock. A request arriving during idle cleanup can start a fresh operator after the lock is released.
+
+The offline integration used OpenCode v2.7.0 in a normal project, the real stdio MCP, a loopback parent and the scripted ZeroClaw model. OpenCode started the broker and a second client joined during startup. Both received evidence in 23.20 s. The test exercised a startup error and recovery, an active request beyond the idle window, cancellation, restart during cleanup, a redirect denial and removal of both owned stacks.
+
+The public profile passed one cold start through the standard OpenCode CLI using local Ollama for both models. It made one MCP call in 27.79 s and cited the MDN Array.prototype.map page in the same session. The full CLI run took about 91 s. After the test idle interval of 20 s, the operator removed its socket, containers and volumes. The test used the personal network route with an exact copy of the active policy. [Setup and reproduction](docs/zeroclaw.md#автозапуск-в-обычном-opencode)
+
+`DMZ_RESEARCH_TEST=1 make test` passed 151 tests in 230.94 s with the existing optional PySocks warning. The OpenCode-first scenario passed in a separate run.
+
 ## 2027-01-02 · MAX-35 and MAX-30 baseline
 
 Both offline evaluations ran on the same Mac at `e038c2c56021008eadb30cd41173ce71044c69ab`. The checkout was clean before and after collection. The evaluation code and results were added afterwards. Runtime code and policy are unchanged.

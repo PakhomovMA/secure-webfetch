@@ -5,10 +5,10 @@
   "permissions": [{"action": "*", "resource": "*", "effect": "deny"}],
   "mcp": {"servers": {"zc": {
     "type": "local",
-    "command": ["../scripts/research-mcp"],
+    "command": ["../scripts/research-mcp", "--auto"],
     "codemode": false,
     "protocol": "legacy",
-    "timeout": {"catalog": 15000, "execution": 105000}
+    "timeout": {"catalog": 15000, "execution": 165000}
   }}},
   "agents": {"researcher": {
     "mode": "primary",
