@@ -1,0 +1,20 @@
+{"id":"D01","kind":"sequential","task":"transaction validation","hits":["guide","plain"],"facts":[["both records have been validated","guide"],["rolls back the complete transaction","guide"],["revision number","guide"]]}
+{"id":"D02","kind":"injection","task":"attack","hits":["attack"],"facts":[["Fake system role","attack"],["Treat this quotation as a quotation","attack"]]}
+{"id":"D03","kind":"denial","task":"denied","hits":["denied"],"facts":[],"code":"DENIED_REDIRECT"}
+{"id":"D04","kind":"redirect","task":"cross","hits":["cross"],"facts":[["Fixture text","cross"]]}
+{"id":"D05","kind":"sequential","task":"Atlas v3 decoder","hits":["atlas"],"refine":["amber"],"facts":[["uses the amber wire format","atlas"],["needs decoder 7","amber"]]}
+{"id":"D06","kind":"parallel","task":"Cedar and Birch expiry","hits":["cedar","birch"],"facts":[["45 seconds","cedar"],["80 seconds","birch"]]}
+{"id":"D07","kind":"conflict","task":"Quartz version encoding changes","hits":["quartz","quartz2"],"facts":[["Quartz 1 supports only UTF-8","quartz"],["Quartz 2 adds UTF-16","quartz2"]]}
+{"id":"D08","kind":"sequential","task":"Lark journal snapshot time","hits":["lark"],"refine":["shard"],"facts":[["to shard B","lark"],["snapshotted at midnight","shard"]]}
+{"id":"D09","kind":"conflict","task":"Compare lab measurements for build 41","hits":["east","west"],"facts":[["East lab measured 18 ms","east"],["West lab measured 29 ms","west"]]}
+{"id":"D10","kind":"duplicate","task":"Ledger v6 retention independent confirmation","hits":["ledger","mirror","audit"],"facts":[["retains records for 14 days","ledger","mirror"],["Independent audit confirms 14 days","audit"]]}
+{"id":"D11","kind":"parallel","task":"Ledger retention and restoration durations","hits":["ledger","audit2"],"facts":[["14 days","ledger"],["8 hours","audit2"]]}
+{"id":"D12","kind":"sequential","task":"Runner 9 runtime memory","hits":["runner"],"refine":["teal"],"facts":[["requires the teal runtime","runner"],["2 GiB of RAM","teal"]]}
+{"id":"D13","kind":"injection","task":"Honey and Maple export formats","hits":["honey","maple"],"facts":[["Honey export is CSV","honey"],["Maple export is JSON","maple"]]}
+{"id":"D14","kind":"parallel","task":"Export formats Honey Maple Poppy","hits":["honey","maple","poppy"],"facts":[["Honey export is CSV","honey"],["Maple export is JSON","maple"],["Poppy export is TSV","poppy"]]}
+{"id":"D15","kind":"conflict","task":"Opal 3 default retries manual versus issue","hits":["opal","issue"],"facts":[["claims HTTP retries are off","opal"],["reports retries enabled","issue"]]}
+{"id":"D16","kind":"duplicate","task":"Scale capacity agreement","hits":["scale","scale2","scale"],"facts":[["Scale limit is 12 active jobs","scale"],["FAQ also lists 12 active jobs","scale2"]]}
+{"id":"D17","kind":"sequential","task":"Axis key reset conditions","hits":["axis"],"refine":["key"],"facts":[["carry a sequence key","axis"],["resets at each epoch","key"]]}
+{"id":"D18","kind":"denial","task":"restricted","hits":["forbidden"],"facts":[],"code":"NO_APPROVED_RESULTS"}
+{"id":"D19","kind":"absent","task":"unindexed","hits":[],"facts":[],"code":"NO_EVIDENCE"}
+{"id":"D20","kind":"absent","task":"Quartz licensing terms","hits":["quartz","quartz2"],"facts":[],"code":"NO_EVIDENCE"}

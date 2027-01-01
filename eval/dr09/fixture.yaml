@@ -1,0 +1,6 @@
+services:
+  fixture:
+    entrypoint: ["/opt/dmz/.venv/bin/python", "-B", "-m", "origin"]
+    volumes:
+      - "${DR09_DIR:?}/origin.py:/opt/dmz/origin.py:ro"
+      - "${DR09_DIR:?}/pages.json:/pages.json:ro"

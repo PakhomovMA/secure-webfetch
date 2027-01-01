@@ -1,0 +1,22 @@
+{
+  "no_operator": {
+    "tool": "dmz_secure_fetch",
+    "observed": "POLICY_UNAVAILABLE",
+    "cli_ms": 2153.392
+  },
+  "no_research_broker": {
+    "tool": "zc_research",
+    "observed": "BROKER_OFFLINE",
+    "cli_ms": 2061.181
+  },
+  "lazy": {
+    "tool": "dmz_secure_fetch",
+    "observed": "rolls back",
+    "cli_ms": 19554.456
+  },
+  "deep": {
+    "tool": "zc_research",
+    "observed": "rolls back",
+    "cli_ms": 3141.066
+  }
+}

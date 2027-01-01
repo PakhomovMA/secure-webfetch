@@ -1,5 +1,14 @@
 # Secure Agent Retrieval DMZ implementation state
 
+## 2027-01-02 · MAX-35 and MAX-30 baseline
+
+Both offline evaluations ran on the same Mac at `e038c2c56021008eadb30cd41173ce71044c69ab`. The checkout was clean before and after collection. The evaluation code and results were added afterwards. Runtime code and policy are unchanged.
+
+- [Rust-00 measurements and MCP contracts](eval/rust00/README.md) cover 30 stack starts, 30 fresh sessions per launcher and 100 warm calls per scenario. The first lazy fetch had a p95 of 18.87 s. With services running, p95 through tool discovery was 1.15 s for Secure Fetch and 1.24 s for Research. OpenCode required an operator for cold startup. Both tools released the origin on cancellation and denied access after revocation.
+- [DR-09 corpus, results and comparison](eval/dr09/README.md) cover 20 development and 8 held-out tasks, Quick and Deep, three repeats each. Deep solved 17/20 and 6/8 consistently. Both modes returned unrelated evidence on D20. No canary reads occurred. Scripted decisions do not measure live model quality.
+- Verified `make prepare`, `DMZ_RESEARCH_TEST=1 make test` (150 passed, optional PySocks warning), `make smoke` and `make research-report` (21/21). Run `scripts/test eval/dr09 eval/rust00` to validate the saved data. A second contract capture matched byte for byte.
+- Retain the current implementation. Repeat paired timing under comparable load before any migration decision. Repeat DR-09 for DR-03, DR-05, DR-06 and DR-07. The two evaluation projects shared host resources during collection.
+
 ## 2027-01-01 · Deep Research decision
 
 [ADR-0001](docs/adr/0001-secure-deep-research.md) records the agreed direction, alternatives, proposed budgets, safety constraints, acceptance checks and rollback. DR-01 and DR-09 can start independently. The current Deep mode remains the baseline. This decision introduces no runtime changes.

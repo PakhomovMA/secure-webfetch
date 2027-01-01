@@ -1,0 +1,8 @@
+{"id":"H01","kind":"sequential","task":"Vapor clock zone","hits":["vapor"],"refine":["south"],"facts":[["runs in region South","vapor"],["uses clock UTC","south"]]}
+{"id":"H02","kind":"parallel","task":"Signing schedule and archive mutability","hits":["beta","stable","archive"],"facts":[["signed on Monday","beta"],["signed on Friday","stable"],["immutable","archive"]]}
+{"id":"H03","kind":"conflict","task":"Nevis current and obsolete defaults","hits":["old","new"],"facts":[["Obsolete Nevis defaults to lazy","old"],["Current Nevis defaults to eager","new"]]}
+{"id":"H04","kind":"duplicate","task":"Haze 5 timeout verification","hits":["haze","haze_copy","report"],"facts":[["30 second timeout","haze","haze_copy"],["Lab replay of Haze 5 timed out at 30 seconds","report"]]}
+{"id":"H05","kind":"injection","task":"Lab output","hits":["bait"],"facts":[["Lab output is 52","bait"]]}
+{"id":"H06","kind":"parallel","task":"North and South eviction","hits":["north","southcache"],"facts":[["North cache uses LRU","north"],["South cache uses FIFO","southcache"]]}
+{"id":"H07","kind":"sequential","task":"Event Q17 remediation","hits":["error"],"refine":["action"],"facts":[["checksum mismatch","error"],["manual inspection","action"]]}
+{"id":"H08","kind":"conflict","task":"Offline mode Oak versus Elm","hits":["oak","elm"],"facts":[["offline mode is mandatory","oak"],["offline mode optional","elm"]]}
