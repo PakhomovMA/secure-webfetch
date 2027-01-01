@@ -120,9 +120,7 @@ def prepare():
 def upstream(store, managed):
     if not managed:
         return HomeUpstream(store)
-    library = ROOT / "offline/bin/dmz-proxy.dylib"
-    if not library.exists():
-        library = ROOT / ".runtime/dmz-proxy.dylib"
+    library = ROOT / ".runtime/dmz-proxy.dylib"
     return Connector(library, json.loads((UPSTREAM / "instance.json").read_bytes())["proxy"])
 
 

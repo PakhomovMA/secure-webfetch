@@ -11,19 +11,15 @@ from pathlib import Path
 from pydantic import TypeAdapter
 
 from .contract import Document, Failure, FetchInput
-from .opencode_settings import DENY_ALL, ROOT, workspace_settings
+from .opencode_settings import DENY_ALL, workspace_settings
 
 
 RESULT = TypeAdapter(Document | Failure)
 
 
 def opencode_binary():
-    override = os.getenv("DMZ_OPENCODE")
-    candidates = [override] if override else ["opencode", str(ROOT / "offline/bin/opencode")]
-    for candidate in candidates:
-        binary = shutil.which(candidate)
-        if binary is None:
-            continue
+    binary = shutil.which(os.getenv("DMZ_OPENCODE") or "opencode")
+    if binary is not None:
         result = subprocess.run([binary, "--version"], capture_output=True, text=True, timeout=10)
         if result.returncode == 0 and result.stdout.strip().startswith("opencode v2."):
             return str(Path(binary).absolute())

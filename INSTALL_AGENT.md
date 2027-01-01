@@ -1,23 +1,24 @@
 # Подключение к рабочему проекту
 
-Для [профиля ZeroClaw](docs/zeroclaw.md) нужна рабочая копия исходников. Текущий ZIP и команда `scripts/connect` продолжают устанавливать основной reader. Для живого поиска с уже собранным ZeroClaw выполните `make search-image provider`, проверьте `scripts/research --public --check` и выполните `scripts/research --public "Docker multi stage builds"`. Для нового Mac сначала нужны `make prepare`, `make research-images` и Rust 1.96+ на хосте. С локальной моделью Ollama qwen3:14b облачные ключи не нужны. Провайдер задаётся в `.runtime/zeroclaw/config.toml`.
+На Mac с Apple Silicon установи Docker Desktop с Compose, `uv`, Make и OpenCode v2. Запусти Docker Desktop. Выполняй команды из корня репозитория.
 
-Если прокси-экземпляр уже настроен, из каталога комплекта выполни:
+Для проверки на локальных тестовых страницах подними стек и подключи проект.
 
 ```sh
-./scripts/connect "/путь/к/проекту" --proxy
+make dev-up
+./scripts/connect "/путь/к/проекту"
 ```
 
-**На новом Mac с Apple Silicon** распакуй ZIP в постоянный каталог. Комплект содержит OpenCode v2. При наличии установленной v2 используется она. Запусти Docker Desktop. Из корня комплекта выполни две команды, подставив адрес штатного прокси, URL документа и каталог проекта:
+Для чтения через рабочий прокси установи Xcode Command Line Tools для сборки нативной библиотеки. Подготовь окружение и образы, затем укажи адрес прокси, разрешённый URL и каталог проекта.
 
 ```sh
-./scripts/install-offline
+make prepare
 ./scripts/proxy up --proxy http://proxy.example.org:8080 \
   --allow https://docs.example.org/guide/ --project "/путь/к/проекту"
 ```
 
-При TLS-инспекции добавь к `proxy up` аргумент `--ca /путь/к/цепочке.pem`. Обе команды можно повторять. Установщик проверяет файлы и MCP автоматически. Для выбора модели добавь к `connect` или `proxy up` аргумент `--model provider/model`.
+При TLS-инспекции добавь к `proxy up` аргумент `--ca /путь/к/цепочке.pem`. Если прокси-экземпляр уже работает, подключи другой проект командой `./scripts/connect "/путь/к/проекту" --proxy`. Для выбора модели добавь к `connect` или `proxy up` аргумент `--model provider/model`.
 
 В новой сессии OpenCode попроси: **«Через secure-research прочитай URL и ответь на мой вопрос»**. Для нового источника выполни `./scripts/proxy allow 'https://docs.example.org/guide/'`. Разрешение действует на точное имя хоста.
 
-Для локальной работы с тестовыми страницами достаточно `./scripts/install-offline --project "/путь/к/проекту"`. [Параметры прокси и диагностика](docs/operator-proxy.md)
+Для исследования по теме выполни `make prepare` и `make research-images`. Сборка хостового провайдера требует Rust 1.96+ с Cargo и Xcode Command Line Tools. Порядок запуска и настройку модели описывает [руководство ZeroClaw](docs/zeroclaw.md).

@@ -3,8 +3,6 @@ __pycache__/
 .pytest_cache/
 *.pyc
 .runtime/
-offline/
-secure-retrieval-dmz-macos-arm64.zip
 .idea/
 .DS_Store
 .env

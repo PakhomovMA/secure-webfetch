@@ -29,7 +29,7 @@ class Connector:
         try:
             self.open_tunnel = self.lib.dmz_proxy_open_v1
         except AttributeError:
-            raise ValueError("incompatible DMZ proxy library; re-install the bundle or run scripts/build-proxy") from None
+            raise ValueError("Incompatible DMZ proxy library. Run scripts/build-proxy.") from None
         self.open_tunnel.argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.POINTER(ctypes.c_int),
                                             ctypes.POINTER(ctypes.c_long)]
         self.open_tunnel.restype = ctypes.c_void_p
@@ -149,9 +149,7 @@ async def main():
     parser.add_argument("--proxy", required=True)
     parser.add_argument("--enabled", type=Path, required=True)
     args = parser.parse_args()
-    library = ROOT / "offline/bin/dmz-proxy.dylib"
-    if not library.is_file():
-        library = ROOT / ".runtime/dmz-proxy.dylib"
+    library = ROOT / ".runtime/dmz-proxy.dylib"
     connector = Connector(library, args.proxy)
     store = PolicyStore(config_dir() / "policy/policy.json", True)
     if store.current().offline:

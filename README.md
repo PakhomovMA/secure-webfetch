@@ -8,9 +8,7 @@
 
 A local documentation retrieval service for OpenCode and other MCP clients. The only tool, `secure_fetch`, returns bounded plaintext with untrusted provenance. The default installation can reach four synthetic documentation origins. Docker Desktop runs a persistent worker shared by every client session.
 
-For an existing workstation bundle, follow the [workstation installation instructions](INSTALL_AGENT.md). The offline ZIP is distributed separately. For a fresh Git clone, use the source instructions below and the [ZeroClaw guide](docs/zeroclaw.md). [Proxy commands and troubleshooting](docs/operator-proxy.md)
-
-The commands below are for development and verification from source.
+Use the instructions below to start from this checkout. See the [OpenCode setup](INSTALL_AGENT.md), [ZeroClaw guide](docs/zeroclaw.md) and [proxy commands](docs/operator-proxy.md).
 
 ## Run on macOS
 

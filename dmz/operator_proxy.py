@@ -115,10 +115,8 @@ def operate(args, root):
         candidate["deny_networks"] = old["deny_networks"]
     data = json.dumps(candidate, indent=2).encode()
     Policy(data, True)
-    library = ROOT / "offline/bin/dmz-proxy.dylib"
-    if not library.is_file():
-        library = ROOT / ".runtime/dmz-proxy.dylib"
-        subprocess.run([ROOT / "scripts/build-proxy", library], check=True)
+    library = ROOT / ".runtime/dmz-proxy.dylib"
+    subprocess.run([ROOT / "scripts/build-proxy", library], check=True)
     Connector(library, args.proxy)
     instance = {"proxy": args.proxy, "port": port}
     if previous != instance and locked(relay_lock):

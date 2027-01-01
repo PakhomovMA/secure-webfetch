@@ -334,7 +334,7 @@ Provide a `Makefile`/task runner with `test`, `test-security`, `test-concurrency
 
 ### Phase 6 — Workstation operation
 
-Install the local release, connect the consumer project and start the proxy instance with the site's URL and upstream endpoint. The setup command checks one allowed retrieval and a denied host through MCP. Use the [operator commands](operator-proxy.md) for host changes and shutdown.
+Prepare the checkout with `make prepare`, then use `scripts/proxy up` with the site's URL, upstream endpoint and consumer project. The command checks one allowed retrieval and a denied host through MCP. Use the [operator commands](operator-proxy.md) for host changes and shutdown.
 
 ## 10. Evaluation matrix
 

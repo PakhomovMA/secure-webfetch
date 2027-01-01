@@ -5,7 +5,6 @@ import socket
 import ssl
 import subprocess
 from datetime import UTC, datetime, timedelta
-from pathlib import Path
 
 import pytest
 from cryptography import x509
@@ -102,11 +101,7 @@ async def test_proxy_stack(tmp_path, monkeypatch):
             writer.close()
 
     lib = tmp_path / "proxy.dylib"
-    bundle = Path("offline/bin/dmz-proxy.dylib")
-    if bundle.is_file():
-        lib = bundle.resolve()
-    else:
-        subprocess.run(["scripts/build-proxy", lib], check=True)
+    subprocess.run(["scripts/build-proxy", lib], check=True)
     async with await asyncio.start_server(proxy, "127.0.0.1", 0) as upstream:
         relay = Relay(PolicyStore(policy, True), Connector(lib, f"http://127.0.0.1:{upstream.sockets[0].getsockname()[1]}"))
         subprocess.run([*compose, "up", "-d", "--no-build", "--pull", "never", "--wait"], check=True)
