@@ -65,6 +65,9 @@ class Passage:
 class ResearchState:
     def __init__(self, task: Task):
         self.plan = [Question(task.task)]
+        self.active = 0
+        self.trace: list[dict] = []
+        self.selected: tuple[str, ...] = ()
         self.limits = Limits(2, 4, 7) if task.mode == "deep" else Limits(1, 1, 3)
         self.urls: list[str] = []
         self.queries: list[str] = []
@@ -79,7 +82,7 @@ class ResearchState:
     @property
     def question(self):
         require(not self.closed)
-        return self.plan[0]
+        return self.plan[self.active]
 
     def remaining(self):
         return Limits(
@@ -166,6 +169,9 @@ class ResearchState:
         self.queries.clear()
         self.read.clear()
         self.history.clear()
+        self.trace.clear()
+        self.selected = ()
+        self.active = 0
         self.pending = None
         self.outside = self.filtered = self.calls = self.tokens = 0
         self.closed = True

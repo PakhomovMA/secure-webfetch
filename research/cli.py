@@ -15,7 +15,7 @@ from dmz.local import client_context, config_dir, loopback_url
 from dmz.policy import PolicyStore
 
 from .broker import IMAGE, output, serve
-from .contract import MESSAGES, Error, Task, socket_path
+from .contract import MESSAGES, Error, PlannedReport, Task, socket_path
 from .mcp import delegate
 from .native import BINARY, CONFIG, initialize, provider
 from .online import ENGINES, online, prepare
@@ -174,6 +174,10 @@ async def main():
         if isinstance(result, Error):
             raise SystemExit(f"{result.code} — {result.message} (ID {result.request_id})")
         print(f"Выдержки из недоверенных источников · {result.model}")
+        if isinstance(result, PlannedReport):
+            print(f"Покрытие — {result.coverage}. Причина завершения — {result.reason}.")
+            for question in result.questions:
+                print(f"{question.status} · {question.question}")
         for url in dict.fromkeys(source.final_url for source in result.sources):
             group = [source for source in result.sources if source.final_url == url]
             print(url, "(фрагмент)" if any(source.truncated for source in group) else "")

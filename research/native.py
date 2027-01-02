@@ -40,7 +40,15 @@ class Native:
         require(re.fullmatch(r"[a-zA-Z0-9._:/@+-]{1,200}", self.model), "MODEL_CONFIG")
 
     async def infer(self, context):
-        frame = {"system": instruction(context), "context": context, "tools": available(context)}
+        prompt = instruction(context)
+        if "plan" in context:
+            prompt += (
+                " Work on active_question in the ordered plan. Its status indicates lexical "
+                "coverage only. At finish, select supporting excerpts for all questions. "
+                "Keep both sides of any conflict. If no excerpt answers the topic return "
+                '{"passages":[]}.'
+            )
+        frame = {"system": prompt, "context": context, "tools": available(context)}
         data = json.dumps(frame, ensure_ascii=False).encode()
         require(len(data) < 65535, "LIMIT")
         async with asyncio.timeout(68):

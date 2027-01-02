@@ -1,5 +1,12 @@
 # Secure Agent Retrieval DMZ implementation state
 
+## 2027-01-02 · MAX-25, MAX-26 and MAX-36
+
+- [DR-03](docs/zeroclaw-dr03.md) adds an opt-in bounded plan for Deep, per-question evidence, gaps, conflict signals and redacted decisions. The default contract still matched MAX-35 byte for byte. With planning enabled, three DR-09 repeats scored 20/20 development and 8/8 held-out Deep tasks by evidence and refusal criteria, up from 17/20 and 6/8. All 84 Quick attempts matched the baseline. Coverage is lexical. Claim verification is DR-05 work.
+- [DR-04](docs/zeroclaw-dr04.md) gates a single preapproved refinement per exact topic. A local search receiver verified approved and denied requests, including replay suppression. The target ranked first in 3/4 synthetic pairs with the dictionary and 0/4 without it. Both experiments default to off. A Kimi K‑3.2 Flash public planning check completed with two Docker pages in one search. Public refinement utility remains unmeasured.
+- [Rust-01](eval/rust01/README.md) passed the nine MAX-35 contract groups, real SDK and OpenCode checks and rollback with the existing broker on `785adb9`. Ready-stack discovery p95 fell from 1074.22 to 15.37 ms. Quick p95 changed by +2.39% and Deep by −0.78%. The prototype qualifies for further integration on the baseline profile. Automatic startup, public use and the extended planning response require separate verification.
+- The full offline suite passed 195 tests with one existing optional PySocks warning. After refining the coverage rules, 96 focused checks passed with the real fixture stack. The installed Secure Fetch launcher passed both smoke controls.
+
 ## 2027-01-02 · MAX-24 and MAX-40
 
 - [DR-02](docs/zeroclaw-dr02.md) adds a bounded evidence ledger in broker RAM for each request. The broker binds passage IDs and character ranges to verified document provenance. Parallel same-topic turns were isolated and foreign IDs were rejected. The broker clears the ledger on completion, failure and cancellation. The public MCP contract matched MAX-35 byte for byte. All 168 DR-09 observations matched in evidence, outcomes, safety and budget. A local Qwen Deep query that supplied out-of-range word indices failed on both the original and revised broker.

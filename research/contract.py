@@ -81,6 +81,43 @@ class Report(Strict):
     model: str = Field(min_length=1, max_length=200)
 
 
+class Coverage(Strict):
+    question: str = Field(min_length=1, max_length=240)
+    status: Literal["covered", "gap", "conflict"]
+    sources: tuple[Annotated[int, Field(ge=0, lt=4)], ...] = Field(max_length=4)
+
+
+class PlannedReport(Report):
+    # A local budget stop can follow the first search and read.
+    model_calls: int = Field(ge=2, le=7)
+    coverage: Literal["sufficient", "partial"]
+    reason: Literal["covered", "no_progress", "exhausted", "budget", "conflict"]
+    questions: tuple[Coverage, ...] = Field(min_length=1, max_length=4)
+
+    @model_validator(mode="after")
+    def check_coverage(self):
+        complete = all(q.status == "covered" for q in self.questions)
+        if complete != (self.coverage == "sufficient") or complete != (self.reason == "covered"):
+            raise ValueError("inconsistent coverage")
+        if (self.reason == "conflict") != any(q.status == "conflict" for q in self.questions):
+            raise ValueError("inconsistent conflict")
+        if not any(q.sources for q in self.questions):
+            raise ValueError("missing evidence")
+        for q in self.questions:
+            if len(set(q.sources)) != len(q.sources) or any(
+                i >= len(self.sources) for i in q.sources
+            ):
+                raise ValueError("invalid source reference")
+            if q.status == "covered" and not q.sources:
+                raise ValueError("missing evidence")
+            if (
+                q.status == "conflict"
+                and len({self.sources[i].document_sha256 for i in q.sources}) < 2
+            ):
+                raise ValueError("conflict requires separate evidence")
+        return self
+
+
 class Error(Strict):
     status: Literal["error"] = "error"
     request_id: UUID
@@ -137,3 +174,12 @@ MESSAGES = {
 
 
 Result = TypeAdapter(Report | Error)
+PlannedResult = TypeAdapter(PlannedReport | Report | Error)
+
+
+def plan_enabled():
+    return os.getenv("DMZ_RESEARCH_PLAN") == "1"
+
+
+def result_adapter():
+    return PlannedResult if plan_enabled() else Result

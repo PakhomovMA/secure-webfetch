@@ -23,6 +23,7 @@ from dmz.local import client_context, config_dir, loopback_url
 from .activation import operator_lock
 from .contract import Error, Task, socket_path
 from .native import provider
+from .refinement import RefinementDenied
 from .turn import ManagedSearch, Stop, Turn, require
 
 IMAGE = "dmz-research:db1b751"
@@ -188,6 +189,8 @@ async def execute(task, request_id, image, backend, public, metrics):
             await turn.check()
             return await run_agent(turn, image, metrics)
         finally:
+            if turn.state.trace:
+                metrics["decisions"] = turn.state.trace.copy()
             turn.state.close()
 
 
@@ -274,6 +277,8 @@ async def serve_locked(public, local_eval, on_ready, audit, search_container, id
             )
         except (Denial, Stop) as exc:
             code = str(exc)
+            if isinstance(exc, RefinementDenied):
+                metrics["refinement_denial"] = exc.reason
         except asyncio.CancelledError:
             code = "CANCELLED"
             raise
