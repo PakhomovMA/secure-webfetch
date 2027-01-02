@@ -1,0 +1,44 @@
+{
+  "discovery_starts_stack": false,
+  "broker_offline": true,
+  "sdk": {
+    "version": "2025-11-25",
+    "tool": "research",
+    "allowed": true,
+    "denied": "DENIED_REDIRECT"
+  },
+  "opencode": {
+    "tool": "zc_research",
+    "observed": "rolls back",
+    "cli_ms": 1459.46
+  },
+  "cancel": {
+    "cancelled": true,
+    "neighbor_ok": true,
+    "origin_released": true,
+    "later_call": true
+  },
+  "eof": {
+    "cancelled": true,
+    "neighbor_ok": true,
+    "origin_released": true,
+    "later_call": true
+  },
+  "rollback": {
+    "tool": "zc_research",
+    "observed": "rolls back",
+    "cli_ms": 2944.687
+  },
+  "matched_contracts": [
+    "schema",
+    "stopped",
+    "success",
+    "denied",
+    "cancellation",
+    "quick",
+    "attack",
+    "cross",
+    "revoked"
+  ],
+  "canary_reads": 0
+}

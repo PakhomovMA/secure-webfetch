@@ -1,0 +1,6 @@
+#!/bin/sh
+# The operator supplies only the binary path and the private fixture directory.
+set -eu
+binary=${RESEARCH_MCP_BIN:-"$(dirname "$0")/target/release/research-mcp"}
+directory=${DMZ_CONFIG_DIR:-"$HOME/.config/secure-retrieval-dmz"}
+exec /usr/bin/env -i DMZ_CONFIG_DIR="$directory" "$binary"
