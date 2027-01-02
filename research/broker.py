@@ -184,8 +184,11 @@ async def execute(task, request_id, image, backend, public, metrics):
         ) as client,
     ):
         turn = Turn(task, request_id, client, services, public)
-        await turn.check()
-        return await run_agent(turn, image, metrics)
+        try:
+            await turn.check()
+            return await run_agent(turn, image, metrics)
+        finally:
+            turn.state.close()
 
 
 async def serve(

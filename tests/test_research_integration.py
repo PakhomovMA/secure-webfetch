@@ -310,6 +310,53 @@ async def test_benchmark(operator, stack):
         Path(target).write_text(json.dumps(report, indent=2) + "\n")
 
 
+async def test_parallel_research_rejects_another_turns_evidence(stack, monkeypatch):
+    from uuid import uuid4
+
+    from research.broker import Fixture, execute
+    from research.contract import Task
+    from research.turn import Stop
+
+    for key in ("DMZ_CONFIG_DIR", "DMZ_PORT"):
+        monkeypatch.setenv(key, stack.env[key])
+    ready = asyncio.Event()
+    handles = {}
+
+    class Index(Fixture):
+        def __init__(self, page, foreign=False):
+            self.page, self.foreign = page, foreign
+
+        async def search(self, query):
+            assert query == "transaction validation"
+            return {"results": [{"url": "https://docs.fixture.test/" + self.page}]}
+
+        async def infer(self, context):
+            if context["next_step"] == "search":
+                assert context["untrusted"] == []
+            if context["next_step"] != "finish":
+                return await super().infer(context)
+            records = context["untrusted"]
+            assert records[0]["untrusted_external_content"]["results"][0]["url"].endswith(
+                "/" + self.page
+            )
+            handles[self.page] = records[-1]["untrusted_external_content"]["passages"][0]["id"]
+            if len(handles) == 2:
+                ready.set()
+            await ready.wait()
+            return {"selection": {"passages": [handles["guide" if self.foreign else self.page]]},
+                    "tokens": 1}
+
+    task = Task(task="transaction validation")
+    guide, foreign = await asyncio.gather(
+        execute(task, uuid4(), IMAGE, Index("guide"), False, {}),
+        execute(task, uuid4(), IMAGE, Index("plain", foreign=True), False, {}),
+        return_exceptions=True,
+    )
+    assert guide.sources[0].final_url == "https://docs.fixture.test/guide"
+    assert isinstance(foreign, Stop) and str(foreign) == "INVALID_STEP"
+    assert handles["guide"] != handles["plain"]
+
+
 async def test_same_agent_different_native_providers(stack, tmp_path, monkeypatch):
     """Two turns, identical stack, config path and image. No external traffic."""
     from uuid import uuid4
@@ -332,7 +379,6 @@ async def test_same_agent_different_native_providers(stack, tmp_path, monkeypatc
             data = json.loads(await reader.readexactly(size))
             names = [t["function"]["name"] for t in data.get("tools", [])]
             calls.append((data["model"], names))
-            msg = {"role": "assistant", "content": '{"passages":[0]}'}
             if names:
                 args = {"words": [0, 1]} if names == ["search_index"] else {"index": 0}
                 msg = {
@@ -346,6 +392,10 @@ async def test_same_agent_different_native_providers(stack, tmp_path, monkeypatc
                         }
                     ],
                 }
+            else:
+                context = json.loads(data["messages"][-1]["content"])
+                handle = context["untrusted"][-1]["untrusted_external_content"]["passages"][0]["id"]
+                msg = {"role": "assistant", "content": json.dumps({"passages": [handle]})}
             body = json.dumps(
                 {
                     "id": "fixture",

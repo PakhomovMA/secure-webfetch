@@ -81,7 +81,7 @@ async def test_no_injected_url_or_snippet(turn):
     assert await turn.search({"words": [0]}) == {
         "results": [{"index": 0, "url": "https://docs.fixture.test/guide"}]
     }
-    assert turn.filtered == 5
+    assert turn.state.filtered == 5
     with pytest.raises(Stop, match="LIMIT"):
         await turn.search({"words": [1]})
 
@@ -103,9 +103,21 @@ async def test_no_unsupported_claims_or_tools(turn, message):
     turn.services = Service()
     with pytest.raises((Stop, ValidationError)):
         await turn.model()
-    turn.tokens = 31999
+    turn.state.tokens = 31999
     with pytest.raises(Stop, match="LIMIT"):
         await turn.model()
+
+
+async def test_context_limit_is_enforced_before_provider_dispatch(turn):
+    class Service:
+        async def infer(self, _):
+            pytest.fail("oversized context reached the provider")
+
+    turn.services = Service()
+    turn.state.history.append({"untrusted_external_content": "𐍈" * 7500})
+    with pytest.raises(Stop, match="LIMIT"):
+        await turn.model()
+    assert turn.state.calls == 0
 
 
 async def test_revocation_and_malicious_agent(turn, tmp_path):
@@ -125,12 +137,12 @@ async def test_revocation_and_malicious_agent(turn, tmp_path):
             await turn.step({"op": "model", "tools": ["search_index", "shell"]})
         with pytest.raises(Stop):
             await turn.step({"op": "read_result", "args": {"index": 0}})
-        turn.pending = {"name": "search_index", "args": {"words": [0]}}
+        turn.state.pending = {"name": "search_index", "args": {"words": [0]}}
         with pytest.raises(Stop):
             await turn.step({"op": "search_index", "args": {"words": [1]}})
         (tmp_path / "policy/policy.json").unlink()
-        turn.selected = (object(),)
-        turn.pending = None
+        turn.state.question.evidence = ("forged",)
+        turn.state.pending = None
         with pytest.raises(Denial, match="POLICY_UNAVAILABLE"):
             await turn.report()
 
@@ -181,7 +193,7 @@ async def test_actionable_denial(turn, monkeypatch, tmp_path):
     turn.services = Service()
     with pytest.raises(Stop, match="NO_APPROVED_RESULTS"):
         await turn.search({"words": [0]})
-    assert turn.outside == 1
+    assert turn.state.outside == 1
     monkeypatch.setenv("DMZ_CONFIG_DIR", str(tmp_path))
     result = await ResearchMCP("test").call_tool("research", {"task": "test"})
     assert result.structuredContent["code"] == "BROKER_OFFLINE"
