@@ -1,5 +1,11 @@
 # Secure Agent Retrieval DMZ implementation state
 
+## 2027-01-02 · MAX-24 and MAX-40
+
+- [DR-02](docs/zeroclaw-dr02.md) adds a bounded evidence ledger in broker RAM for each request. The broker binds passage IDs and character ranges to verified document provenance. Parallel same-topic turns were isolated and foreign IDs were rejected. The broker clears the ledger on completion, failure and cancellation. The public MCP contract matched MAX-35 byte for byte. All 168 DR-09 observations matched in evidence, outcomes, safety and budget. A local Qwen Deep query that supplied out-of-range word indices failed on both the original and revised broker.
+- Public DR-02 checks with Kimi K‑3.2 Flash via ZeroClaw passed Quick on MDN and Deep on two Docker pages. The model selected seven broker-issued passage IDs in total. The operator shut down after idle.
+- [Rust-05](eval/rust05/README.md) qualifies the corrected Rust trafilatura renderer for parser integration. On the exact MAX-35 runtime image, the original output again changed 148 text digests and 140 sets of excerpts. The corrected renderer matched Python on all 310 original and 12 additional cases, including all 675 annotated facts. HTML p95 fell from 395.44 to 215.02 ms on the 212 successful original HTML inputs. Process-level rollback passed on eight cases. The benchmark shares Python pre- and post-processing. Service integration, deployment rollback and end-to-end measurements are outstanding.
+
 ## 2027-01-02 · MAX-23 ZeroClaw capabilities
 
 The offline Rust probe produced identical observations on ZeroClaw `db1b7513` and upstream `cc982472`. The real native child saw only the supplied read tool, shared its parent's PID and workspace and started with a fresh transcript. The memory checks covered the empty backend, scoped SQLite access and per-session deletion. The execution tree check preserved the final iteration for the root.
